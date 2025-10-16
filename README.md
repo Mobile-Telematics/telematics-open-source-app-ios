@@ -135,6 +135,4 @@ Happy coding!
 
 [Official ZenRoad app for Android](https://play.google.com/store/apps/details?id=com.telematicssdk.zenroad&hl=en&gl=US)
 
-[Official ZenRoad app for Huawei](https://appgallery.huawei.com/#/app/C104163115)
-
 ###### Copyright © 2020-2025 DATA MOTION PTE. LTD. All rights reserved.
