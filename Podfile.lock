@@ -1,0 +1,157 @@
+PODS:
+  - CocoaLumberjack/Core (3.8.5)
+  - CocoaLumberjack/Swift (3.8.5):
+    - CocoaLumberjack/Core
+  - CropViewController (2.7.4)
+  - DKCamera (1.6.7)
+  - DKImagePickerController (4.3.9):
+    - DKImagePickerController/Camera (= 4.3.9)
+    - DKImagePickerController/Core (= 4.3.9)
+    - DKImagePickerController/ImageDataManager (= 4.3.9)
+    - DKImagePickerController/InlineCamera (= 4.3.9)
+    - DKImagePickerController/PhotoEditor (= 4.3.9)
+    - DKImagePickerController/PhotoGallery (= 4.3.9)
+    - DKImagePickerController/Resource (= 4.3.9)
+  - DKImagePickerController/Camera (4.3.9):
+    - DKCamera
+    - DKImagePickerController/Core
+  - DKImagePickerController/Core (4.3.9):
+    - DKImagePickerController/ImageDataManager
+    - DKImagePickerController/Resource
+  - DKImagePickerController/ImageDataManager (4.3.9)
+  - DKImagePickerController/InlineCamera (4.3.9):
+    - DKCamera
+    - DKImagePickerController/Core
+  - DKImagePickerController/PhotoEditor (4.3.9):
+    - CropViewController (~> 2.5)
+    - DKImagePickerController/Core
+  - DKImagePickerController/PhotoGallery (4.3.9):
+    - DKImagePickerController/Core
+    - DKPhotoGallery
+  - DKImagePickerController/Resource (4.3.9)
+  - DKPhotoGallery (0.0.19):
+    - DKPhotoGallery/Core (= 0.0.19)
+    - DKPhotoGallery/Model (= 0.0.19)
+    - DKPhotoGallery/Preview (= 0.0.19)
+    - DKPhotoGallery/Resource (= 0.0.19)
+    - SDWebImage
+    - SwiftyGif
+  - DKPhotoGallery/Core (0.0.19):
+    - DKPhotoGallery/Model
+    - DKPhotoGallery/Preview
+    - SDWebImage
+    - SwiftyGif
+  - DKPhotoGallery/Model (0.0.19):
+    - SDWebImage
+    - SwiftyGif
+  - DKPhotoGallery/Preview (0.0.19):
+    - DKPhotoGallery/Model
+    - DKPhotoGallery/Resource
+    - SDWebImage
+    - SwiftyGif
+  - DKPhotoGallery/Resource (0.0.19):
+    - SDWebImage
+    - SwiftyGif
+  - GoogleMaps (9.0.0):
+    - GoogleMaps/Maps (= 9.0.0)
+  - GoogleMaps/Base (9.0.0)
+  - GoogleMaps/Maps (9.0.0):
+    - GoogleMaps/Base
+  - GooglePlaces (9.0.0)
+  - HexColors (4.0.0)
+  - Intercom (18.6.1)
+  - JSONModel (1.8.0)
+  - KDLoadingView (1.0.5)
+  - MagicalRecord (2.4.0):
+    - MagicalRecord/Core (= 2.4.0)
+  - MagicalRecord/Core (2.4.0)
+  - PPTopMostController (0.0.1)
+  - RMessage (2.3.4):
+    - HexColors (~> 4.0)
+    - PPTopMostController
+  - SDWebImage (5.20.0):
+    - SDWebImage/Core (= 5.20.0)
+  - SDWebImage/Core (5.20.0)
+  - SwiftyGif (5.4.5)
+  - SystemServices (2.0.1)
+  - TelematicsSDK (7.0.2)
+  - "UIActionSheet+Blocks (0.9)"
+  - "UIAlertView+Blocks (0.9)"
+  - UICountingLabel (1.4.1)
+
+DEPENDENCIES:
+  - CocoaLumberjack/Swift (= 3.8.5)
+  - DKImagePickerController (= 4.3.9)
+  - GoogleMaps (= 9.0.0)
+  - GooglePlaces (= 9.0.0)
+  - Intercom (= 18.6.1)
+  - JSONModel (= 1.8.0)
+  - KDLoadingView (= 1.0.5)
+  - MagicalRecord (from `https://github.com/magicalpanda/MagicalRecord`)
+  - RMessage (= 2.3.4)
+  - SDWebImage (= 5.20.0)
+  - SystemServices (= 2.0.1)
+  - TelematicsSDK (= 7.0.2)
+  - "UIActionSheet+Blocks (= 0.9)"
+  - "UIAlertView+Blocks (= 0.9)"
+  - UICountingLabel (= 1.4.1)
+
+SPEC REPOS:
+  https://github.com/CocoaPods/Specs.git:
+    - TelematicsSDK
+  trunk:
+    - CocoaLumberjack
+    - CropViewController
+    - DKCamera
+    - DKImagePickerController
+    - DKPhotoGallery
+    - GoogleMaps
+    - GooglePlaces
+    - HexColors
+    - Intercom
+    - JSONModel
+    - KDLoadingView
+    - PPTopMostController
+    - RMessage
+    - SDWebImage
+    - SwiftyGif
+    - SystemServices
+    - "UIActionSheet+Blocks"
+    - "UIAlertView+Blocks"
+    - UICountingLabel
+
+EXTERNAL SOURCES:
+  MagicalRecord:
+    :git: https://github.com/magicalpanda/MagicalRecord
+
+CHECKOUT OPTIONS:
+  MagicalRecord:
+    :commit: 6031f608b79c1d6802007aaed6efd100e11f59ba
+    :git: https://github.com/magicalpanda/MagicalRecord
+
+SPEC CHECKSUMS:
+  CocoaLumberjack: 6a459bc897d6d80bd1b8c78482ec7ad05dffc3f0
+  CropViewController: 3489bbf95a3e11c654382b0bae08ac645cdf1b93
+  DKCamera: a902b66921fca14b7a75266feb8c7568aa7caa71
+  DKImagePickerController: 946cec48c7873164274ecc4624d19e3da4c1ef3c
+  DKPhotoGallery: b3834fecb755ee09a593d7c9e389d8b5d6deed60
+  GoogleMaps: 4907d0d42bf8cd58f56743e31f91d23c10682745
+  GooglePlaces: cf1f5b61297da7ac64bcb147cfa7b435d74ed6d9
+  HexColors: 5f95843ef89aff6a72e1fd3a8ebabf205cc43379
+  Intercom: e0b4c525b646ec91a7044136057956937a5798c9
+  JSONModel: 02ab723958366a3fd27da57ea2af2113658762e9
+  KDLoadingView: 2b99197b41b098b220a79e505121ab34c48c4fca
+  MagicalRecord: df66116ac578a5551001b4bdab2d4e3dde26a0fa
+  PPTopMostController: 4e6f1e5f8c645bdcc74cd837a20f607ff262c048
+  RMessage: c53d90b788d64387f68bce3725b309e377b6bf15
+  SDWebImage: 73c6079366fea25fa4bb9640d5fb58f0893facd8
+  SwiftyGif: 706c60cf65fa2bc5ee0313beece843c8eb8194d4
+  SystemServices: 7af348493ece8951449b476c41532df72569b181
+  TelematicsSDK: 7832ca022cee60475a269666922d6fc814330d34
+  "UIActionSheet+Blocks": e180b7dad0a721ab7f212ac9742af799008bb358
+  "UIAlertView+Blocks": a46c99c5144f6c5dbc7d62fd2a0678daceec89a3
+  UICountingLabel: faf890b505d96312e324a86718f031fafffb0ccb
+
+PODFILE CHECKSUM: 9dab9b3aec16dd070b8562285ae7ae553b8d0e16
+
+COCOAPODS: 1.16.2

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BtP-7O-IRk">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Expired Session View Controller-->
+        <scene sceneID="8B6-my-Eml">
+            <objects>
+                <viewController storyboardIdentifier="ExpiredSessionViewController" modalTransitionStyle="crossDissolve" modalPresentationStyle="overFullScreen" id="BtP-7O-IRk" customClass="ExpiredSessionViewController" customModule="TelematicsApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Zoc-kP-V5i">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oSF-Ld-thH" customClass="CustomView" customModule="TelematicsApp" customModuleProvider="target">
+                                <rect key="frame" x="24" y="218.33333333333334" width="345" height="415.33333333333326"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Re-authenication required" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RcU-XU-Pnq" customClass="CustomLabel" customModule="TelematicsApp" customModuleProvider="target">
+                                        <rect key="frame" x="24" y="24" width="297" height="26.333333333333329"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="22"/>
+                                        <color key="textColor" name="text_black"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="For your security, please re-enter your password to continue." lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zjR-iK-Fff" customClass="CustomLabel" customModule="TelematicsApp" customModuleProvider="target">
+                                        <rect key="frame" x="24" y="66.333333333333343" width="297" height="38.333333333333343"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" name="text_dark_gray_color"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Logged in as: " lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rmG-7C-6pR" customClass="CustomLabel" customModule="TelematicsApp" customModuleProvider="target">
+                                        <rect key="frame" x="24" y="120.66666666666664" width="297" height="19.333333333333329"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" name="text_dark_gray_color"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="user.email@example.com" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cuP-JI-Flj" customClass="CustomLabel" customModule="TelematicsApp" customModuleProvider="target">
+                                        <rect key="frame" x="24" y="139.99999999999997" width="297" height="19.333333333333343"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" name="text_black"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Enter your password" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="GSk-qk-Y5v" customClass="FloatingSecureTextField" customModule="TelematicsApp" customModuleProvider="target">
+                                        <rect key="frame" x="24" y="183.33333333333334" width="297" height="48"/>
+                                        <color key="backgroundColor" name="main_white_color"/>
+                                        <color key="tintColor" name="text_black"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="48" id="3TI-2V-fNc"/>
+                                        </constraints>
+                                        <color key="textColor" name="text_black"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" returnKeyType="continue" secureTextEntry="YES"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                                <real key="value" value="1"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                                <color key="value" name="border_gray_color"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                <real key="value" value="8"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </textField>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="xcE-kv-ogH">
+                                        <rect key="frame" x="24" y="239.33333333333334" width="297" height="16"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Invalid password" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sjT-5K-twN" customClass="CustomLabel" customModule="TelematicsApp" customModuleProvider="target">
+                                                <rect key="frame" x="0.0" y="0.0" width="202" height="14.333333333333334"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                <color key="textColor" name="error_red_color"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cac-tI-Tte" customClass="CustomButton" customModule="TelematicsApp" customModuleProvider="target">
+                                                <rect key="frame" x="210" y="0.0" width="87" height="16"/>
+                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="16" id="3V4-g7-vPn"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="11"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" title="Reset Password">
+                                                    <color key="titleColor" name="main_blue_color"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                        <real key="value" value="8"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="resetPasswordButtonTapped:" destination="BtP-7O-IRk" eventType="touchUpInside" id="ToJ-gg-I7a"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="WBY-w5-naD">
+                                        <rect key="frame" x="24" y="279.33333333333337" width="297" height="112"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qSu-XL-w8P" customClass="CustomButton" customModule="TelematicsApp" customModuleProvider="target">
+                                                <rect key="frame" x="0.0" y="0.0" width="297" height="48"/>
+                                                <color key="backgroundColor" name="main_green_color"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="UKE-tD-vsv"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                <inset key="contentEdgeInsets" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" title="Confirm">
+                                                    <color key="titleColor" name="main_white_color"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                        <real key="value" value="8"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="confirmButtonTapped:" destination="BtP-7O-IRk" eventType="touchUpInside" id="fUM-Zz-JFN"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="F76-VD-9KO" customClass="CustomButton" customModule="TelematicsApp" customModuleProvider="target">
+                                                <rect key="frame" x="0.0" y="63.999999999999943" width="297" height="48"/>
+                                                <color key="backgroundColor" name="main_white_color"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="48" id="PfD-HS-lsV"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                <inset key="contentEdgeInsets" minX="4" minY="0.0" maxX="4" maxY="0.0"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" title="Logout instead">
+                                                    <color key="titleColor" name="text_black"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                        <real key="value" value="8"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                                        <real key="value" value="1"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                    <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                                        <color key="value" name="main_green_color"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="logoutButtonTapped:" destination="BtP-7O-IRk" eventType="touchUpInside" id="7K8-CA-aVF"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="F76-VD-9KO" firstAttribute="width" secondItem="qSu-XL-w8P" secondAttribute="width" id="plw-gD-Gbp"/>
+                                        </constraints>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" name="main_white_color"/>
+                                <constraints>
+                                    <constraint firstItem="xcE-kv-ogH" firstAttribute="leading" secondItem="oSF-Ld-thH" secondAttribute="leading" constant="24" id="2l8-QA-9RK"/>
+                                    <constraint firstAttribute="trailing" secondItem="cuP-JI-Flj" secondAttribute="trailing" constant="24" id="694-Vr-XkQ"/>
+                                    <constraint firstItem="GSk-qk-Y5v" firstAttribute="leading" secondItem="oSF-Ld-thH" secondAttribute="leading" constant="24" id="CHb-J2-pWP"/>
+                                    <constraint firstItem="WBY-w5-naD" firstAttribute="leading" secondItem="oSF-Ld-thH" secondAttribute="leading" constant="24" id="DE6-9Y-SaK"/>
+                                    <constraint firstItem="RcU-XU-Pnq" firstAttribute="leading" secondItem="oSF-Ld-thH" secondAttribute="leading" constant="24" id="EVr-Dr-FPM"/>
+                                    <constraint firstItem="cuP-JI-Flj" firstAttribute="top" secondItem="rmG-7C-6pR" secondAttribute="bottom" id="J0x-3R-85M"/>
+                                    <constraint firstItem="zjR-iK-Fff" firstAttribute="leading" secondItem="oSF-Ld-thH" secondAttribute="leading" constant="24" id="JYW-67-7wP"/>
+                                    <constraint firstAttribute="bottom" secondItem="WBY-w5-naD" secondAttribute="bottom" constant="24" id="KLA-ZS-pic"/>
+                                    <constraint firstItem="rmG-7C-6pR" firstAttribute="leading" secondItem="oSF-Ld-thH" secondAttribute="leading" constant="24" id="Kda-HA-j22"/>
+                                    <constraint firstItem="GSk-qk-Y5v" firstAttribute="top" secondItem="cuP-JI-Flj" secondAttribute="bottom" constant="24" id="MT6-Na-z1w"/>
+                                    <constraint firstItem="rmG-7C-6pR" firstAttribute="top" secondItem="zjR-iK-Fff" secondAttribute="bottom" constant="16" id="MXp-qE-ivd"/>
+                                    <constraint firstItem="WBY-w5-naD" firstAttribute="top" secondItem="xcE-kv-ogH" secondAttribute="bottom" constant="24" id="aPw-yO-PAl"/>
+                                    <constraint firstAttribute="trailing" secondItem="RcU-XU-Pnq" secondAttribute="trailing" constant="24" id="bgP-Gm-0hH"/>
+                                    <constraint firstItem="zjR-iK-Fff" firstAttribute="top" secondItem="RcU-XU-Pnq" secondAttribute="bottom" constant="16" id="eUw-xn-CM1"/>
+                                    <constraint firstAttribute="trailing" secondItem="WBY-w5-naD" secondAttribute="trailing" constant="24" id="g2x-GI-tl0"/>
+                                    <constraint firstAttribute="trailing" secondItem="GSk-qk-Y5v" secondAttribute="trailing" constant="24" id="gxb-RT-4kH"/>
+                                    <constraint firstAttribute="trailing" secondItem="rmG-7C-6pR" secondAttribute="trailing" constant="24" id="m6c-kT-J4s"/>
+                                    <constraint firstAttribute="trailing" secondItem="xcE-kv-ogH" secondAttribute="trailing" constant="24" id="mh0-f3-nAP"/>
+                                    <constraint firstItem="RcU-XU-Pnq" firstAttribute="top" secondItem="oSF-Ld-thH" secondAttribute="top" constant="24" id="u3G-ns-BJM"/>
+                                    <constraint firstAttribute="trailing" secondItem="zjR-iK-Fff" secondAttribute="trailing" constant="24" id="xld-8z-O5J"/>
+                                    <constraint firstItem="cuP-JI-Flj" firstAttribute="leading" secondItem="oSF-Ld-thH" secondAttribute="leading" constant="24" id="z5Q-Ag-53O"/>
+                                    <constraint firstItem="xcE-kv-ogH" firstAttribute="top" secondItem="GSk-qk-Y5v" secondAttribute="bottom" constant="8" id="zcw-Aw-WEL"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                        <real key="value" value="14"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="xZa-gL-tOD"/>
+                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.75" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="oSF-Ld-thH" firstAttribute="centerY" secondItem="Zoc-kP-V5i" secondAttribute="centerY" id="3Ri-E2-yTC"/>
+                            <constraint firstItem="xZa-gL-tOD" firstAttribute="trailing" secondItem="oSF-Ld-thH" secondAttribute="trailing" constant="24" id="7es-29-H1Z"/>
+                            <constraint firstItem="oSF-Ld-thH" firstAttribute="leading" secondItem="xZa-gL-tOD" secondAttribute="leading" constant="24" id="tQJ-Vv-Ku0"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="confirmButton" destination="qSu-XL-w8P" id="CVg-jA-baE"/>
+                        <outlet property="detailsLabel" destination="zjR-iK-Fff" id="Bqi-xK-tW3"/>
+                        <outlet property="emailLabel" destination="cuP-JI-Flj" id="7D2-fQ-QH5"/>
+                        <outlet property="loggedInTitleLabel" destination="rmG-7C-6pR" id="CKB-QP-pZ5"/>
+                        <outlet property="logoutButton" destination="F76-VD-9KO" id="R48-H5-NYm"/>
+                        <outlet property="passwordErrorLabel" destination="sjT-5K-twN" id="djr-EQ-H5I"/>
+                        <outlet property="passwordTextField" destination="GSk-qk-Y5v" id="Rpe-Dh-gif"/>
+                        <outlet property="resetPasswordButton" destination="cac-tI-Tte" id="C09-LK-Ll9"/>
+                        <outlet property="titleLabel" destination="RcU-XU-Pnq" id="GEt-pz-e3L"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="oph-ys-yx3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="375" y="-42"/>
+        </scene>
+    </scenes>
+    <resources>
+        <namedColor name="border_gray_color">
+            <color red="0.875" green="0.875" blue="0.875" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="error_red_color">
+            <color red="1" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="main_blue_color">
+            <color red="0.0" green="0.0" blue="0.62699997425079346" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="main_green_color">
+            <color red="0.23100000619888306" green="0.66299998760223389" blue="0.21600000560283661" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="main_white_color">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="text_black">
+            <color red="0.0039215686274509803" green="0.050980392156862744" blue="0.14509803921568626" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="text_dark_gray_color">
+            <color red="0.40000000596046448" green="0.40000000596046448" blue="0.40000000596046448" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

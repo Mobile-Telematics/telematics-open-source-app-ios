@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>configName</key>
+		<string>TelematicsApp_MainConfiguration</string>
+		<key>xAPIKey</key>
+		<string>&lt;YOUR_DAMOOV_X_API_KEY&gt;</string>
+		<key>linkSupportEmail</key>
+		<string>&lt;YOUR_SUPPORT_EMAIL&gt;</string>
+		<key>googleApiKey</key>
+		<string>&lt;YOUR_GOOGLE_MAPS_API_KEY&gt;</string>
+		<key>muxEnvKey</key>
+		<string>&lt;YOUR_MUX_ENVIRONMENT_KEY&gt;</string>
+		<key>intercomApiId</key>
+		<string>&lt;YOUR_INTERCOM_API_ID&gt;</string>
+		<key>intercomApiKey</key>
+		<string>&lt;YOUR_INTERCOM_API_KEY&gt;</string>
+		<key>appStoreAppId</key>
+		<string>&lt;YOUR_APPSTORE_APP_ID&gt;</string>
+		<key>linkPrivacyPolicy</key>
+		<string>&lt;YOUR_PRIVACY_POLICY_URL&gt;</string>
+		<key>linkTermsOfUse</key>
+		<string>&lt;YOUR_TERMS_OF_USE_URL&gt;</string>
+	</dict>
+</array>
+</plist>

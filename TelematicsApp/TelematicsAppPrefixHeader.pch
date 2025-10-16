@@ -1,0 +1,28 @@
+//
+//  TelematicsAppPrefixHeader.pch
+//  TelematicsApp
+//
+//  Created by DATA MOTION PTE. LTD. on 14.01.21.
+//  Copyright © 2021 DATA MOTION PTE. LTD. All rights reserved.
+//
+
+#import <TelematicsSDK/TelematicsSDK.h>
+#import <Foundation/Foundation.h>
+#import "MainConfigurator.h"
+#import "BaseConfigurator.h"
+#import "MainApiRequest.h"
+#import "APIRequest.h"
+#import "APIErrorHandler.h"
+#import "TelematicsAppModel.h"
+#import "TelematicsLeaderboardModel.h"
+#import "CoreDataCoordinator.h"
+#import "GeneralService.h"
+#import "BaseViewController.h"
+#import "MagicalRecord/MagicalRecord.h"
+#import "NSUserDefaults-helper.h"
+#import "Color.h"
+#import "Font.h"
+#import "Format.h"
+#import "LogSetup.h"
+#import "UITextField+Form.h"
+#import <TelematicsApp-Swift.h>

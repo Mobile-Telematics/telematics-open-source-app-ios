@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="EcoScoreView" customModule="TelematicsApp" customModuleProvider="target">
+            <connections>
+                <outlet property="contentView" destination="iN0-l3-epB" id="TGg-Hs-A7K"/>
+                <outlet property="rateProgressView" destination="MuM-IK-Nj1" id="pWK-yy-sIx"/>
+                <outlet property="typeImageView" destination="Fbr-Sb-VA6" id="lHL-mA-KMl"/>
+                <outlet property="typeLabel" destination="AK1-f6-gkF" id="HOa-Oy-LpG"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="155" height="40"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MvM-B1-fB0">
+                    <rect key="frame" x="0.0" y="0.0" width="155" height="40"/>
+                    <subviews>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_car_value" translatesAutoresizingMaskIntoConstraints="NO" id="Fbr-Sb-VA6">
+                            <rect key="frame" x="0.0" y="4" width="24" height="24"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="24" id="KNK-BU-QsE"/>
+                                <constraint firstAttribute="height" constant="24" id="dGV-9P-p1S"/>
+                            </constraints>
+                        </imageView>
+                        <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.90000000000000002" translatesAutoresizingMaskIntoConstraints="NO" id="MuM-IK-Nj1">
+                            <rect key="frame" x="0.0" y="36" width="155" height="4"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="4" id="9a7-iK-fcp"/>
+                            </constraints>
+                            <color key="progressTintColor" name="main_green_color"/>
+                            <color key="trackTintColor" name="border_gray_color"/>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                    <real key="value" value="4"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                        </progressView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cost of ownership" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="AK1-f6-gkF">
+                            <rect key="frame" x="28" y="6" width="119" height="20"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="20" id="CUw-gc-zLY"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                            <color key="textColor" name="main_black_color"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="MuM-IK-Nj1" firstAttribute="leading" secondItem="MvM-B1-fB0" secondAttribute="leading" id="ODu-LE-FW5"/>
+                        <constraint firstAttribute="trailing" secondItem="AK1-f6-gkF" secondAttribute="trailing" constant="8" id="UNc-M0-MFA"/>
+                        <constraint firstItem="AK1-f6-gkF" firstAttribute="leading" secondItem="Fbr-Sb-VA6" secondAttribute="trailing" constant="4" id="bz4-YW-Cla"/>
+                        <constraint firstItem="Fbr-Sb-VA6" firstAttribute="top" secondItem="MvM-B1-fB0" secondAttribute="top" constant="4" id="cMk-Ah-nFt"/>
+                        <constraint firstAttribute="bottom" secondItem="MuM-IK-Nj1" secondAttribute="bottom" id="dz4-lz-HoJ"/>
+                        <constraint firstItem="MuM-IK-Nj1" firstAttribute="top" secondItem="Fbr-Sb-VA6" secondAttribute="bottom" constant="8" id="fS2-dJ-y5O"/>
+                        <constraint firstAttribute="trailing" secondItem="MuM-IK-Nj1" secondAttribute="trailing" id="hgF-WR-ZS3"/>
+                        <constraint firstItem="AK1-f6-gkF" firstAttribute="centerY" secondItem="Fbr-Sb-VA6" secondAttribute="centerY" id="oFW-ry-UoX"/>
+                        <constraint firstItem="Fbr-Sb-VA6" firstAttribute="leading" secondItem="MvM-B1-fB0" secondAttribute="leading" id="qz6-zP-ics"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="MvM-B1-fB0" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="fUw-N8-qsR"/>
+                <constraint firstAttribute="bottom" secondItem="MvM-B1-fB0" secondAttribute="bottom" id="fcw-OO-P2e"/>
+                <constraint firstItem="MvM-B1-fB0" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="luO-9d-ihh"/>
+                <constraint firstAttribute="trailing" secondItem="MvM-B1-fB0" secondAttribute="trailing" id="xcq-Hk-8H2"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="43.511450381679388" y="19.718309859154932"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="ic_car_value" width="24" height="24"/>
+        <namedColor name="border_gray_color">
+            <color red="0.875" green="0.875" blue="0.875" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="main_black_color">
+            <color red="0.0080000003799796104" green="0.054999999701976776" blue="0.13300000131130219" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="main_green_color">
+            <color red="0.23137254901960785" green="0.66274509803921566" blue="0.21568627450980393" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
