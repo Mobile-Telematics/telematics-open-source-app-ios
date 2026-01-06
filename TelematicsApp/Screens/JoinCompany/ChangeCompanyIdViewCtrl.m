@@ -31,7 +31,6 @@
 @property (weak, nonatomic) IBOutlet UIImageView        *avatar;
 
 @property (strong, nonatomic) TelematicsAppModel        *appModel;
-@property (nonatomic, strong) JoinCompanyResponse       *instanceData;
 
 @end
 
@@ -147,54 +146,66 @@
 #pragma mark - CompanyID Request
 
 - (void)changeCompanyIdNow {
-
     [self.view endEditing:YES];
+    
+    NSString* companyId = self.companyIdField.text;
+    
+    if (companyId == nil || [companyId isEqualToString:@""]) {
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:localizeString(@"Error")
+                                                                       message:localizeString(@"Invite code cannot be empty.")
+                                                                preferredStyle:UIAlertControllerStyleAlert];
+        UIAlertAction *action = [UIAlertAction actionWithTitle:localizeString(@"OK")
+                                                         style:UIAlertActionStyleDefault
+                                                       handler:nil];
+        [alert addAction:action];
+        [self presentViewController:alert animated:YES completion:nil];
+        return;
+    }
+    
     [self showPreloader];
 
+    __weak typeof(self) weakSelf = self;
     [[MainApiRequest requestWithCompletion:^(id response, NSError *error) {
-
-        self.instanceData = ((JoinCompanyResponse*)response);
-        if ([response isSuccesful] && self.instanceData.Status.intValue != 404) {
-
-            NSString *finAlertStr = [NSString stringWithFormat:@"You have successfully joined\n\n%@\n", self.instanceData.Result.InstanceName];
-
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:localizeString(@"Completed") message:finAlertStr preferredStyle:UIAlertControllerStyleAlert];
-            UIAlertAction *actionCopy = [UIAlertAction actionWithTitle:localizeString(@"Copy Name to Clipboard") style:UIAlertActionStyleDefault handler:^(UIAlertAction *actionCopy) {
-                UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
-                pasteboard.string = self.instanceData.Result.InstanceName;
-
-                UIAlertController *alert = [UIAlertController alertControllerWithTitle:localizeString(@"Company Name copied to clipboard") message:nil preferredStyle:UIAlertControllerStyleAlert];
-                UIAlertAction *action = [UIAlertAction actionWithTitle:localizeString(@"Ok") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
-                    [self.navigationController popViewControllerAnimated:YES];
-                }];
-                [alert addAction:action];
-                [self presentViewController:alert animated:YES completion:nil];
-            }];
-            [alert addAction:actionCopy];
-            UIAlertAction *action = [UIAlertAction actionWithTitle:localizeString(@"Cancel") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
-                [self.navigationController popViewControllerAnimated:YES];
-            }];
-            [alert addAction:action];
-            [self presentViewController:alert animated:YES completion:nil];
-
-            [self refreshJWTafterCompanyIdChanged];
-            __weak typeof(self) weakSelf = self;
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        JoinCompanyResponse* instanceData = ((JoinCompanyResponse*)response);
+        if ([response isSuccesful] && instanceData.Status.intValue == 200 && instanceData.Result.InstanceName != nil) {
+            [weakSelf refreshJWTafterCompanyIdChanged:^{
                 [[GeneralService sharedService] loadProfileFromServer:^(BOOL success, NSError *error) {
                     [weakSelf hidePreloader];
-                }];
-            });
+                    
+                    NSString *finAlertStr = [NSString stringWithFormat:@"You have successfully joined\n\n%@\n", instanceData.Result.InstanceName];
 
-        } else {
-            [self hidePreloader];
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:localizeString(@"Not found") message:@"Try again please" preferredStyle:UIAlertControllerStyleAlert];
-            UIAlertAction *action = [UIAlertAction actionWithTitle:localizeString(@"Cancel") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
-                self->_companyIdField.text = nil;
+                    UIAlertController *alert = [UIAlertController alertControllerWithTitle:localizeString(@"Completed") message:finAlertStr preferredStyle:UIAlertControllerStyleAlert];
+                    UIAlertAction *actionCopy = [UIAlertAction actionWithTitle:localizeString(@"Copy Name to Clipboard") style:UIAlertActionStyleDefault handler:^(UIAlertAction *actionCopy) {
+                        UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
+                        pasteboard.string = instanceData.Result.InstanceName;
+
+                        UIAlertController *alert = [UIAlertController alertControllerWithTitle:localizeString(@"Company Name copied to clipboard") message:nil preferredStyle:UIAlertControllerStyleAlert];
+                        UIAlertAction *action = [UIAlertAction actionWithTitle:localizeString(@"Ok") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+                            [self.navigationController popViewControllerAnimated:YES];
+                        }];
+                        [alert addAction:action];
+                        [self presentViewController:alert animated:YES completion:nil];
+                    }];
+                    [alert addAction:actionCopy];
+                    UIAlertAction *action = [UIAlertAction actionWithTitle:localizeString(@"Cancel") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+                        [self.navigationController popViewControllerAnimated:YES];
+                    }];
+                    [alert addAction:action];
+                    [self presentViewController:alert animated:YES completion:nil];
+                }];
             }];
+        } else {
+            [weakSelf hidePreloader];
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:localizeString(@"Error")
+                                                                           message:localizeString(@"InvalidInviteCode")
+                                                                    preferredStyle:UIAlertControllerStyleAlert];
+            UIAlertAction *action = [UIAlertAction actionWithTitle:localizeString(@"OK")
+                                                             style:UIAlertActionStyleDefault
+                                                           handler:nil];
             [alert addAction:action];
-            [self presentViewController:alert animated:YES completion:nil];
+            [weakSelf presentViewController:alert animated:YES completion:nil];
         }
-    }] joinCompanyIdRefresh:_companyIdField.text];
+    }] joinCompanyIdRefresh:companyId];
 }
 
 
@@ -208,7 +219,7 @@
     [self changeCompanyIdNow];
 }
 
-- (void)refreshJWTafterCompanyIdChanged {
+- (void)refreshJWTafterCompanyIdChanged:(VoidBlock)completion {
 
     RefreshTokenRequestData* refreshData = [[RefreshTokenRequestData alloc] init];
     refreshData.accessToken = [GeneralService sharedService].jwt_token_number;
@@ -221,6 +232,7 @@
         } else {
             NSLog(@"!!!!!REFRESH TOKEN ERROR!!!!!");
         }
+        completion();
     }] refreshJWToken:refreshData];
 }
 

@@ -74,7 +74,7 @@ PODS:
   - SDWebImage/Core (5.20.0)
   - SwiftyGif (5.4.5)
   - SystemServices (2.0.1)
-  - TelematicsSDK (7.0.2)
+  - TelematicsSDK (7.0.3)
   - "UIActionSheet+Blocks (0.9)"
   - "UIAlertView+Blocks (0.9)"
   - UICountingLabel (1.4.1)
@@ -91,7 +91,7 @@ DEPENDENCIES:
   - RMessage (= 2.3.4)
   - SDWebImage (= 5.20.0)
   - SystemServices (= 2.0.1)
-  - TelematicsSDK (= 7.0.2)
+  - TelematicsSDK (= 7.0.3)
   - "UIActionSheet+Blocks (= 0.9)"
   - "UIAlertView+Blocks (= 0.9)"
   - UICountingLabel (= 1.4.1)
@@ -147,11 +147,11 @@ SPEC CHECKSUMS:
   SDWebImage: 73c6079366fea25fa4bb9640d5fb58f0893facd8
   SwiftyGif: 706c60cf65fa2bc5ee0313beece843c8eb8194d4
   SystemServices: 7af348493ece8951449b476c41532df72569b181
-  TelematicsSDK: 7832ca022cee60475a269666922d6fc814330d34
+  TelematicsSDK: 674997aa9eb9bca1a9b02e0dd9dd2b4a93b6cb2f
   "UIActionSheet+Blocks": e180b7dad0a721ab7f212ac9742af799008bb358
   "UIAlertView+Blocks": a46c99c5144f6c5dbc7d62fd2a0678daceec89a3
   UICountingLabel: faf890b505d96312e324a86718f031fafffb0ccb
 
-PODFILE CHECKSUM: 9dab9b3aec16dd070b8562285ae7ae553b8d0e16
+PODFILE CHECKSUM: 9d471b2eadfcb59215848b7db12395eefaa11330
 
 COCOAPODS: 1.16.2

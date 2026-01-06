@@ -9,7 +9,7 @@
 #import "RootResponse.h"
 #import "JoinCompanyResultResponse.h"
 
-@interface JoinCompanyResponse: ResponseObject
+@interface JoinCompanyResponse: RootResponse
 
 @property (nonatomic, strong) JoinCompanyResultResponse<Optional>* Result;
 

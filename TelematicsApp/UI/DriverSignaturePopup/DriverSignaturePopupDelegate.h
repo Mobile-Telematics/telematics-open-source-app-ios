@@ -32,7 +32,7 @@ typedef enum {
 
 
 - (instancetype)initOnView:(UIView*)view;
-- (void)showDriverSignaturePopup:(NSString *)eventType;
+- (void)showDriverSignaturePopup:(RPTrackProcessed *)track;
 - (void)hideDriverSignaturePopup;
 
 @property (assign, nonatomic) float                                     animationDuration;
@@ -55,6 +55,6 @@ typedef enum {
 @property (strong, nonatomic) NSString                                  *iconName;
 @property (strong, nonatomic) NSString                                  *imgName;
 
-@property (strong, nonatomic) NSString                                  *signature_selectedEventTypeMarker;
+@property (strong, nonatomic) RPTrackProcessed                           *track;
 
 @end

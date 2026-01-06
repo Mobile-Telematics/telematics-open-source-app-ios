@@ -10,8 +10,13 @@
 @import GoogleMaps;
 @import GooglePlaces;
 
+@protocol CustomLocationPickerVCDelegate <NSObject>
+- (void)didUpdatedDriverOrigin:(NSString* )driverOrigin forTripToken:(NSString*)tripToken;
+@end
 
 @interface CustomLocationPickerVC : UIViewController <GMSMapViewDelegate, GMSAutocompleteViewControllerDelegate>
+
+@property (nonatomic, weak) id<CustomLocationPickerVCDelegate> delegate;
 
 @property (nonatomic) RPTrackProcessed *track;
 @property (nonatomic) NSString *tripToken;

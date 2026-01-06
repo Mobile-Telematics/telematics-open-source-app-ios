@@ -148,12 +148,12 @@
     [self.bottomSheetView sheetUpdateEndTimeLabel:time];
 }
 
-- (void)updateTrackOriginButton:(NSString*)origin
+- (void)updateTrackOriginButton:(RPTrackOriginCode)origin
 {
     [self.bottomSheetView sheetUpdateTrackOriginButton:origin];
 }
 
-- (void)updateTrackTagsButton:(NSArray*)tags
+- (void)updateTrackTagsButton:(NSArray<RPTag *>*)tags
 {
     [self.bottomSheetView sheetUpdateTagsButton:tags];
 }

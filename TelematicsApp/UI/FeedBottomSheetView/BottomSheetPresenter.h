@@ -46,8 +46,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)updateStartTimeLabel:(NSString*)time;
 - (void)updateEndTimeLabel:(NSString*)time;
 
-- (void)updateTrackOriginButton:(NSString*)origin;
-- (void)updateTrackTagsButton:(NSArray*)tags;
+- (void)updateTrackOriginButton:(RPTrackOriginCode)origin;
+- (void)updateTrackTagsButton:(NSArray<RPTag *>*)tags;
 
 - (void)updateAllScores:(float)acc brake:(float)brake phone:(float)phone speed:(float)speed corner:(float)corner;
 

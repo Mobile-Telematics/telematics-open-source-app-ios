@@ -20,6 +20,7 @@
 #import "NSDate+UI.h"
 #import "NSDate+ISO8601.h"
 #import "SceneDelegate.h"
+#import "NSError+CustomError.h"
 
 @interface CustomLocationPickerVC () <CLLocationManagerDelegate, BottomSheetPresenterDelegate, ClaimAlertPopupProtocol, DriverSignaturePopupProtocol> {
     ClaimAlertPopupDelegate *claimPopup;
@@ -458,37 +459,11 @@
     NSString *trackOriginCode = [RPTrackOriginCodeHelper originCodeStringByOriginCode:self.track.trackOriginCode];
     defaults_set_object(@"selectedTrackSignatureOriginalRole", trackOriginCode);
     
-    if (self.track.trackOriginCode == RPTrackOriginCodeOriginalDriver) {
-        [self.bottomSheetPresenter updateTrackOriginButton:@"OriginalDriver"];
-    } else if (self.track.trackOriginCode == RPTrackOriginCodePassenger) {
-        [self.bottomSheetPresenter updateTrackOriginButton:@"Passenger"];
-    } else if (self.track.trackOriginCode == RPTrackOriginCodeBus) {
-        [self.bottomSheetPresenter updateTrackOriginButton:@"Bus"];
-    } else if (self.track.trackOriginCode == RPTrackOriginCodeMotorcycle) {
-        [self.bottomSheetPresenter updateTrackOriginButton:@"Motorcycle"];
-    } else if (self.track.trackOriginCode == RPTrackOriginCodeTrain) {
-        [self.bottomSheetPresenter updateTrackOriginButton:@"Train"];
-    } else if (self.track.trackOriginCode == RPTrackOriginCodeTaxi) {
-        [self.bottomSheetPresenter updateTrackOriginButton:@"Taxi"];
-    } else if (self.track.trackOriginCode == RPTrackOriginCodeBicycle) {
-        [self.bottomSheetPresenter updateTrackOriginButton:@"Bicycle"];
-    } else if (self.track.trackOriginCode == RPTrackOriginCodeOther) {
-        [self.bottomSheetPresenter updateTrackOriginButton:@"Other"];
-    } else {
-        [self.bottomSheetPresenter updateTrackOriginButton:@"OriginalDriver"];
-    }
+    [self.bottomSheetPresenter updateTrackOriginButton:self.track.trackOriginCode];
     
     //SETUP TAGS BUTTON ON SHEET
     //NSLog(@"%@", self.track.tags);
-    NSMutableArray *tags = [[NSMutableArray alloc] init];
-    if (self.track.tags.count != 0) {
-        for (RPTag *tag in self.track.tags) {
-            [tags addObject:tag];
-        }
-        [self.bottomSheetPresenter updateTrackTagsButton:tags];
-    } else {
-        [self.bottomSheetPresenter updateTrackTagsButton:tags];
-    }
+    [self.bottomSheetPresenter updateTrackTagsButton:self.track.tags];
 }
 
 #pragma mark - Events Review PopUp
@@ -568,170 +543,77 @@
 
 - (void)showSignaturePopup:(NSNotification*)notification {
     if ([notification.name isEqualToString:@"openDriverSignaturePopup"]) {
-        NSDictionary* userInfo = notification.userInfo;
-        NSString* selectedSignatureForChange = (NSString*)userInfo[@"driverOriginalRole"];
-        [signatureOnTripPopup showDriverSignaturePopup:selectedSignatureForChange];
+        [signatureOnTripPopup showDriverSignaturePopup:self.track];
     }
 }
 
-
-- (void)event1_Driver_ButtonAction:(DriverSignaturePopup *)popupView newType:(NSString *)newType button:(UIButton *)button {
-    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
-    [popupView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_green"] forState:UIControlStateNormal];
-    [popupView.event2Btn setBackgroundImage:[UIImage imageNamed:@"passenger_white"] forState:UIControlStateNormal];
-    [popupView.event3Btn setBackgroundImage:[UIImage imageNamed:@"bus_white"] forState:UIControlStateNormal];
-    [popupView.event4Btn setBackgroundImage:[UIImage imageNamed:@"motorcycle_white"] forState:UIControlStateNormal];
-    [popupView.event5Btn setBackgroundImage:[UIImage imageNamed:@"train_white"] forState:UIControlStateNormal];
-    [popupView.event6Btn setBackgroundImage:[UIImage imageNamed:@"taxi_white"] forState:UIControlStateNormal];
-    [popupView.event7Btn setBackgroundImage:[UIImage imageNamed:@"bicycle_white"] forState:UIControlStateNormal];
-    [popupView.event8Btn setBackgroundImage:[UIImage imageNamed:@"other_white"] forState:UIControlStateNormal];
-    self.selectedDriverSignatureRole = @"OriginalDriver";
-}
-
-- (void)event2_Passenger_ButtonAction:(DriverSignaturePopup *)popupView newType:(NSString *)newType button:(UIButton *)button {
-    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
-    [popupView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_white"] forState:UIControlStateNormal];
-    [popupView.event2Btn setBackgroundImage:[UIImage imageNamed:@"passenger_green"] forState:UIControlStateNormal];
-    [popupView.event3Btn setBackgroundImage:[UIImage imageNamed:@"bus_white"] forState:UIControlStateNormal];
-    [popupView.event4Btn setBackgroundImage:[UIImage imageNamed:@"motorcycle_white"] forState:UIControlStateNormal];
-    [popupView.event5Btn setBackgroundImage:[UIImage imageNamed:@"train_white"] forState:UIControlStateNormal];
-    [popupView.event6Btn setBackgroundImage:[UIImage imageNamed:@"taxi_white"] forState:UIControlStateNormal];
-    [popupView.event7Btn setBackgroundImage:[UIImage imageNamed:@"bicycle_white"] forState:UIControlStateNormal];
-    [popupView.event8Btn setBackgroundImage:[UIImage imageNamed:@"other_white"] forState:UIControlStateNormal];
-    self.selectedDriverSignatureRole = @"Passenger";
-}
-
-- (void)event3_Bus_ButtonAction:(DriverSignaturePopup *)popupView newType:(NSString *)newType button:(UIButton *)button {
-    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
-    [popupView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_white"] forState:UIControlStateNormal];
-    [popupView.event2Btn setBackgroundImage:[UIImage imageNamed:@"passenger_white"] forState:UIControlStateNormal];
-    [popupView.event3Btn setBackgroundImage:[UIImage imageNamed:@"bus_green"] forState:UIControlStateNormal];
-    [popupView.event4Btn setBackgroundImage:[UIImage imageNamed:@"motorcycle_white"] forState:UIControlStateNormal];
-    [popupView.event5Btn setBackgroundImage:[UIImage imageNamed:@"train_white"] forState:UIControlStateNormal];
-    [popupView.event6Btn setBackgroundImage:[UIImage imageNamed:@"taxi_white"] forState:UIControlStateNormal];
-    [popupView.event7Btn setBackgroundImage:[UIImage imageNamed:@"bicycle_white"] forState:UIControlStateNormal];
-    [popupView.event8Btn setBackgroundImage:[UIImage imageNamed:@"other_white"] forState:UIControlStateNormal];
-    self.selectedDriverSignatureRole = @"Bus";
-}
-
-- (void)event4_Motorcycle_ButtonAction:(DriverSignaturePopup *)popupView newType:(NSString *)newType button:(UIButton *)button {
-    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
-    [popupView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_white"] forState:UIControlStateNormal];
-    [popupView.event2Btn setBackgroundImage:[UIImage imageNamed:@"passenger_white"] forState:UIControlStateNormal];
-    [popupView.event3Btn setBackgroundImage:[UIImage imageNamed:@"bus_white"] forState:UIControlStateNormal];
-    [popupView.event4Btn setBackgroundImage:[UIImage imageNamed:@"motorcycle_green"] forState:UIControlStateNormal];
-    [popupView.event5Btn setBackgroundImage:[UIImage imageNamed:@"train_white"] forState:UIControlStateNormal];
-    [popupView.event6Btn setBackgroundImage:[UIImage imageNamed:@"taxi_white"] forState:UIControlStateNormal];
-    [popupView.event7Btn setBackgroundImage:[UIImage imageNamed:@"bicycle_white"] forState:UIControlStateNormal];
-    [popupView.event8Btn setBackgroundImage:[UIImage imageNamed:@"other_white"] forState:UIControlStateNormal];
-    self.selectedDriverSignatureRole = @"Motorcycle";
-}
-
-- (void)event5_Train_ButtonAction:(DriverSignaturePopup *)popupView newType:(NSString *)newType button:(UIButton *)button {
-    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
-    [popupView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_white"] forState:UIControlStateNormal];
-    [popupView.event2Btn setBackgroundImage:[UIImage imageNamed:@"passenger_white"] forState:UIControlStateNormal];
-    [popupView.event3Btn setBackgroundImage:[UIImage imageNamed:@"bus_white"] forState:UIControlStateNormal];
-    [popupView.event4Btn setBackgroundImage:[UIImage imageNamed:@"motorcycle_white"] forState:UIControlStateNormal];
-    [popupView.event5Btn setBackgroundImage:[UIImage imageNamed:@"train_green"] forState:UIControlStateNormal];
-    [popupView.event6Btn setBackgroundImage:[UIImage imageNamed:@"taxi_white"] forState:UIControlStateNormal];
-    [popupView.event7Btn setBackgroundImage:[UIImage imageNamed:@"bicycle_white"] forState:UIControlStateNormal];
-    [popupView.event8Btn setBackgroundImage:[UIImage imageNamed:@"other_white"] forState:UIControlStateNormal];
-    self.selectedDriverSignatureRole = @"Train";
-}
-
-- (void)event6_Taxi_ButtonAction:(DriverSignaturePopup *)popupView newType:(NSString *)newType button:(UIButton *)button {
-    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
-    [popupView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_white"] forState:UIControlStateNormal];
-    [popupView.event2Btn setBackgroundImage:[UIImage imageNamed:@"passenger_white"] forState:UIControlStateNormal];
-    [popupView.event3Btn setBackgroundImage:[UIImage imageNamed:@"bus_white"] forState:UIControlStateNormal];
-    [popupView.event4Btn setBackgroundImage:[UIImage imageNamed:@"motorcycle_white"] forState:UIControlStateNormal];
-    [popupView.event5Btn setBackgroundImage:[UIImage imageNamed:@"train_white"] forState:UIControlStateNormal];
-    [popupView.event6Btn setBackgroundImage:[UIImage imageNamed:@"taxi_green"] forState:UIControlStateNormal];
-    [popupView.event7Btn setBackgroundImage:[UIImage imageNamed:@"bicycle_white"] forState:UIControlStateNormal];
-    [popupView.event8Btn setBackgroundImage:[UIImage imageNamed:@"other_white"] forState:UIControlStateNormal];
-    self.selectedDriverSignatureRole = @"Taxi";
-}
-
-- (void)event7_Bicycle_ButtonAction:(DriverSignaturePopup *)popupView newType:(NSString *)newType button:(UIButton *)button {
-    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
-    [popupView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_white"] forState:UIControlStateNormal];
-    [popupView.event2Btn setBackgroundImage:[UIImage imageNamed:@"passenger_white"] forState:UIControlStateNormal];
-    [popupView.event3Btn setBackgroundImage:[UIImage imageNamed:@"bus_white"] forState:UIControlStateNormal];
-    [popupView.event4Btn setBackgroundImage:[UIImage imageNamed:@"motorcycle_white"] forState:UIControlStateNormal];
-    [popupView.event5Btn setBackgroundImage:[UIImage imageNamed:@"train_white"] forState:UIControlStateNormal];
-    [popupView.event6Btn setBackgroundImage:[UIImage imageNamed:@"taxi_white"] forState:UIControlStateNormal];
-    [popupView.event7Btn setBackgroundImage:[UIImage imageNamed:@"bicycle_green"] forState:UIControlStateNormal];
-    [popupView.event8Btn setBackgroundImage:[UIImage imageNamed:@"other_white"] forState:UIControlStateNormal];
-    self.selectedDriverSignatureRole = @"Bicycle";
-}
-
-- (void)event8_Other_ButtonAction:(DriverSignaturePopup *)popupView newType:(NSString *)newType button:(UIButton *)button {
-    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
-    [popupView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_white"] forState:UIControlStateNormal];
-    [popupView.event2Btn setBackgroundImage:[UIImage imageNamed:@"passenger_white"] forState:UIControlStateNormal];
-    [popupView.event3Btn setBackgroundImage:[UIImage imageNamed:@"bus_white"] forState:UIControlStateNormal];
-    [popupView.event4Btn setBackgroundImage:[UIImage imageNamed:@"motorcycle_white"] forState:UIControlStateNormal];
-    [popupView.event5Btn setBackgroundImage:[UIImage imageNamed:@"train_white"] forState:UIControlStateNormal];
-    [popupView.event6Btn setBackgroundImage:[UIImage imageNamed:@"taxi_white"] forState:UIControlStateNormal];
-    [popupView.event7Btn setBackgroundImage:[UIImage imageNamed:@"bicycle_white"] forState:UIControlStateNormal];
-    [popupView.event8Btn setBackgroundImage:[UIImage imageNamed:@"other_green"] forState:UIControlStateNormal];
-    self.selectedDriverSignatureRole = @"Other";
-}
-
-- (void)submitSignatureButtonAction:(DriverSignaturePopup *)popupView button:(UIButton *)button {
-    NSString *realSelectedTripToken = defaults_object(@"selectedTrackToken");
-    
+- (void)submitSignatureButtonAction:(RPTrackProcessed *)track withNewTrackOriginCode:(NSString *)trackOriginCode {
     __weak UIViewController *currentTopVC = [self currentTopViewController];
     [currentTopVC showPreloader];
     __weak typeof(self) weakSelf = self;
-    RPTrackOriginCode code = [RPTrackOriginCodeHelper originCodeByName:self.selectedDriverSignatureRole];
+    RPTrackOriginCode code = [RPTrackOriginCodeHelper originCodeByName:trackOriginCode];
+    
     [[RPEntry instance].api changeTrackOrigin:code
-                                forTrackToken:realSelectedTripToken
-                                   completion:^(RPStatusCodeResponse * _Nullable status, NSError * _Nullable error) {
+                                forTrackToken:track.trackToken
+                                   completion:^(RPStatusCodeResponse * _Nullable response, NSError * _Nullable error) {
+        NSInteger statusCode = response.code;
+        NSError *parsedError = nil;
+        
+        if (error) {
+            parsedError = error;
+        } else if (statusCode < 200 || statusCode > 299) {
+            parsedError = [NSError errorWithCode:statusCode];
+        }
+        
         __strong UIViewController *strongTopVC = currentTopVC;
-        [weakSelf processChangeTrackOriginResponse:strongTopVC error:error];
+        
+        if (error != nil) {
+            [weakSelf processChangeTrackOriginResponse:strongTopVC
+                                                 error:error
+                                                 track:track
+                                withNewTrackOriginCode:trackOriginCode];
+        } else if (parsedError != nil) {
+            [weakSelf processChangeTrackOriginResponse:strongTopVC
+                                                 error:parsedError
+                                                 track:track
+                                withNewTrackOriginCode:trackOriginCode];
+        } else {
+            [weakSelf processChangeTrackOriginResponse:strongTopVC
+                                                 error:nil
+                                                 track:track
+                                withNewTrackOriginCode:trackOriginCode];
+        }
     }];
 }
 
-- (void)processChangeTrackOriginResponse:(UIViewController *)topViewController error:(NSError *)error {
+- (void)processChangeTrackOriginResponse:(UIViewController *)topViewController
+                                   error:(NSError *)error
+                                   track:(RPTrackProcessed *)track
+                  withNewTrackOriginCode:(NSString *)trackOriginCode {
     dispatch_async(dispatch_get_main_queue(), ^{
-        if (!error) {
+        [topViewController hidePreloader];
+        if (error != nil) {
+            [topViewController presentMessageDialogWithActionWithTitle:localizeString(@"Oops")
+                                                               message:error.localizedDescription
+                                                                 image:[UIImage imageNamed:@"feed_error"]
+                                                           actionTitle:localizeString(@"Ok")
+                                                       dismissOnAction: YES
+                                                                action:^(AZDialogViewController * _Nonnull dialog){}];
+        } else {
+            RPTrackOriginCode code = [RPTrackOriginCodeHelper originCodeByName:trackOriginCode];
+            [track setTrackOriginCodeWithTrackOriginCode:code];
+            [track setOriginChangedWithOriginChanged:YES];
             [self->signatureOnTripPopup hideDriverSignaturePopup];
             
-            defaults_set_object(@"confirmTripRoleNeeded", @(NO));
-            defaults_set_object(@"needUpdateForFeedScreen", @(YES));
-            defaults_set_object(@"selectedTrackSignatureOriginalRole", self.selectedDriverSignatureRole);
+            [self.bottomSheetPresenter updateTrackOriginButton:code];
             
-            if ([self.selectedDriverSignatureRole isEqual:@"OriginalDriver"]) {
-                [self.bottomSheetPresenter updateTrackOriginButton:@"OriginalDriver"];
-            } else if ([self.selectedDriverSignatureRole isEqual:@"Passenger"] || [self.selectedDriverSignatureRole isEqual:@"Passanger"]) {
-                [self.bottomSheetPresenter updateTrackOriginButton:@"Passenger"];
-            } else if ([self.selectedDriverSignatureRole isEqual:@"Bus"]) {
-                [self.bottomSheetPresenter updateTrackOriginButton:@"Bus"];
-            } else if ([self.selectedDriverSignatureRole isEqual:@"Motorcycle"]) {
-                [self.bottomSheetPresenter updateTrackOriginButton:@"Motorcycle"];
-            } else if ([self.selectedDriverSignatureRole isEqual:@"Train"]) {
-                [self.bottomSheetPresenter updateTrackOriginButton:@"Train"];
-            } else if ([self.selectedDriverSignatureRole isEqual:@"Taxi"]) {
-                [self.bottomSheetPresenter updateTrackOriginButton:@"Taxi"];
-            } else if ([self.selectedDriverSignatureRole isEqual:@"Bicycle"]) {
-                [self.bottomSheetPresenter updateTrackOriginButton:@"Bicycle"];
-            } else if ([self.selectedDriverSignatureRole isEqual:@"Other"]) {
-                [self.bottomSheetPresenter updateTrackOriginButton:@"Other"];
-            } else {
-                [self.bottomSheetPresenter updateTrackOriginButton:@"OriginalDriver"];
+            if ([self.delegate respondsToSelector:@selector(didUpdatedDriverOrigin:forTripToken:)]) {
+                [self.delegate didUpdatedDriverOrigin:trackOriginCode
+                                         forTripToken:track.trackToken];
             }
         }
-        
-        [topViewController hidePreloader];
     });
 }
-
-- (void)cancelSignatureButtonAction:(DriverSignaturePopup *)popupView button:(UIButton *)button {
-    [signatureOnTripPopup hideDriverSignaturePopup];
-}
-
 
 #pragma mark - Track Browsing
 

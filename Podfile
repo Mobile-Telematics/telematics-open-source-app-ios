@@ -5,7 +5,7 @@ inhibit_all_warnings!
 use_frameworks!
 
 def available_pods
-    pod 'TelematicsSDK', '7.0.2'
+    pod 'TelematicsSDK', '7.0.3'
     pod 'JSONModel', '1.8.0'
     pod 'CocoaLumberjack/Swift', '3.8.5'
     pod 'SDWebImage', '5.20.0'

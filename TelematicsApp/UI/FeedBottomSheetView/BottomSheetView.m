@@ -334,30 +334,30 @@
     self.contentView.timeEndLabel.text = time;
 }
 
-- (void)sheetUpdateTrackOriginButton:(NSString*)origin
+- (void)sheetUpdateTrackOriginButton:(RPTrackOriginCode)origin
 {
-    if ([origin isEqual:@"OriginalDriver"]) {
+    if (origin == RPTrackOriginCodeOriginalDriver) {
         [self.contentView.driverSignatureOnTripBtn setBackgroundImage:[UIImage imageNamed:@"driver_green"] forState:UIControlStateNormal];
         self.contentView.driverSignatureOnTripLbl.text = @"Driver";
-    } else if ([origin isEqual:@"Passenger"] || [origin isEqual:@"Passanger"]) {
+    } else if (origin == RPTrackOriginCodePassenger) {
         [self.contentView.driverSignatureOnTripBtn setBackgroundImage:[UIImage imageNamed:@"passenger_green"] forState:UIControlStateNormal];
         self.contentView.driverSignatureOnTripLbl.text = @"Passenger";
-    } else if ([origin isEqual:@"Bus"]) {
+    } else if (origin == RPTrackOriginCodeBus) {
         [self.contentView.driverSignatureOnTripBtn setBackgroundImage:[UIImage imageNamed:@"bus_green"] forState:UIControlStateNormal];
         self.contentView.driverSignatureOnTripLbl.text = @"Bus";
-    } else if ([origin isEqual:@"Motorcycle"]) {
+    } else if (origin == RPTrackOriginCodeMotorcycle) {
         [self.contentView.driverSignatureOnTripBtn setBackgroundImage:[UIImage imageNamed:@"motorcycle_green"] forState:UIControlStateNormal];
         self.contentView.driverSignatureOnTripLbl.text = @"Motorcycle";
-    } else if ([origin isEqual:@"Train"]) {
+    } else if (origin == RPTrackOriginCodeTrain) {
         [self.contentView.driverSignatureOnTripBtn setBackgroundImage:[UIImage imageNamed:@"train_green"] forState:UIControlStateNormal];
         self.contentView.driverSignatureOnTripLbl.text = @"Train";
-    } else if ([origin isEqual:@"Taxi"]) {
+    } else if (origin == RPTrackOriginCodeTaxi) {
         [self.contentView.driverSignatureOnTripBtn setBackgroundImage:[UIImage imageNamed:@"taxi_green"] forState:UIControlStateNormal];
         self.contentView.driverSignatureOnTripLbl.text = @"Taxi";
-    } else if ([origin isEqual:@"Bicycle"]) {
+    } else if (origin == RPTrackOriginCodeBicycle) {
         [self.contentView.driverSignatureOnTripBtn setBackgroundImage:[UIImage imageNamed:@"bicycle_green"] forState:UIControlStateNormal];
         self.contentView.driverSignatureOnTripLbl.text = @"Bicycle";
-    } else if ([origin isEqual:@"Other"]) {
+    } else if (origin == RPTrackOriginCodeOther) {
         [self.contentView.driverSignatureOnTripBtn setBackgroundImage:[UIImage imageNamed:@"other_green"] forState:UIControlStateNormal];
         self.contentView.driverSignatureOnTripLbl.text = @"Other";
     } else {
@@ -366,17 +366,21 @@
     }
 }
 
-- (void)sheetUpdateTagsButton:(NSArray*)tagsArray {
+- (void)sheetUpdateTagsButton:(NSArray<RPTag *>*)tagsArray {
     self.tagsSwitcher.alpha = 1;
     self.tagsSwitcher.userInteractionEnabled = YES;
     [self.tagsSwitcher selectIndex:0 animated:NO];
     
     if (tagsArray.count != 0) {
         for (RPTag *tag in tagsArray) {
-            if ([tag.tag isEqualToString:@"Business"]) {
+            if ([tag.tag isEqualToString:@"Personal"]) {
                 self.tagsSwitcher.alpha = 1;
                 self.tagsSwitcher.userInteractionEnabled = YES;
                 [self.tagsSwitcher selectIndex:1 animated:NO];
+            } else if ([tag.tag isEqualToString:@"Business"]) {
+                self.tagsSwitcher.alpha = 1;
+                self.tagsSwitcher.userInteractionEnabled = YES;
+                [self.tagsSwitcher selectIndex:2 animated:NO];
             }
         }
     }

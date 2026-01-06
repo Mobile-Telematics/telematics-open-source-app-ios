@@ -411,3 +411,4 @@
 "InvalidPassword" = "Invalid password";
 "PasswordHasReset" = "Please check your inbox and click in the received link to reset password.";
 "UserID" = "User ID: %@";
+"InvalidInviteCode" = "Invite code is invalid";

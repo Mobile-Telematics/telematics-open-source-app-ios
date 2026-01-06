@@ -29,6 +29,8 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>UIDesignRequiresCompatibility</key>
+	<true/>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -69,15 +71,24 @@
 	<key>NSContactsUsageDescription</key>
 	<string>We use your contacts only for Firebase app</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>We use location service for evaluating your driving manner. By enabling "Always" on location, the app will be able to automatically determine when you have started and ended a drive</string>
+	<string>We use location service for evaluating your driving manner. By enabling &quot;Always&quot; on location, the app will be able to automatically determine when you have started and ended a drive</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>We use location service for evaluating your driving manner. By enabling "Always" on location, the app will be able to automatically determine when you have started and ended a drive</string>
+	<string>We use location service for evaluating your driving manner. By enabling &quot;Always&quot; on location, the app will be able to automatically determine when you have started and ended a drive</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>We use location service for evaluating your driving manner. By enabling "Always" on location, the app will be able to automatically determine when you have started and ended a drive</string>
+	<string>We use location service for evaluating your driving manner. By enabling &quot;Always&quot; on location, the app will be able to automatically determine when you have started and ended a drive</string>
 	<key>NSMotionUsageDescription</key>
 	<string>We use motion sensors for evaluating your driving manner</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>We use your photo gallery only to upload your user avatar for Profile</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+		<string>bluetooth-peripheral</string>
+		<string>fetch</string>
+		<string>location</string>
+		<string>processing</string>
+		<string>remote-notification</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -97,17 +108,6 @@
 			</array>
 		</dict>
 	</dict>
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>bluetooth-central</string>
-		<string>bluetooth-peripheral</string>
-		<string>fetch</string>
-		<string>location</string>
-		<string>processing</string>
-		<string>remote-notification</string>
-	</array>
-	<key>UIDesignRequiresCompatibility</key>
-	<true/>
 	<key>UIFileSharingEnabled</key>
 	<false/>
 	<key>UILaunchStoryboardName</key>

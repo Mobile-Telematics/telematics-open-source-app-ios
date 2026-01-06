@@ -29,6 +29,7 @@
 @property (strong, nonatomic) UIVisualEffectView        *blurBG;
 
 @property (strong, nonatomic) TelematicsAppModel        *appModel;
+@property (strong, nonatomic) NSString                  *selectedTrackOriginCode;
 
 @end
 
@@ -207,79 +208,120 @@
 }
 
 - (void)setupButtonsColors {
+    [self resetButtonsColors];
     
-    if ([self.signature_selectedEventTypeMarker isEqualToString:@"OriginalDriver"]) {
+    RPTrackOriginCode code = [RPTrackOriginCodeHelper originCodeByName:self.selectedTrackOriginCode];
+    
+    if (code == RPTrackOriginCodeOriginalDriver) {
         [self.customView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_green"] forState:UIControlStateNormal];
-    } else if ([self.signature_selectedEventTypeMarker isEqualToString:@"Passenger"] || [self.signature_selectedEventTypeMarker isEqualToString:@"Passanger"]) {
+    } else if (code == RPTrackOriginCodePassenger) {
         [self.customView.event2Btn setBackgroundImage:[UIImage imageNamed:@"passenger_green"] forState:UIControlStateNormal];
-    } else if ([self.signature_selectedEventTypeMarker isEqualToString:@"Bus"]) {
+    } else if (code == RPTrackOriginCodeBus) {
         [self.customView.event3Btn setBackgroundImage:[UIImage imageNamed:@"bus_green"] forState:UIControlStateNormal];
-    } else if ([self.signature_selectedEventTypeMarker isEqualToString:@"Motorcycle"]) {
+    } else if (code == RPTrackOriginCodeMotorcycle) {
         [self.customView.event4Btn setBackgroundImage:[UIImage imageNamed:@"motorcycle_green"] forState:UIControlStateNormal];
-    } else if ([self.signature_selectedEventTypeMarker isEqualToString:@"Train"]) {
+    } else if (code == RPTrackOriginCodeTrain) {
         [self.customView.event5Btn setBackgroundImage:[UIImage imageNamed:@"train_green"] forState:UIControlStateNormal];
-    } else if ([self.signature_selectedEventTypeMarker isEqualToString:@"Taxi"]) {
+    } else if (code == RPTrackOriginCodeTaxi) {
         [self.customView.event6Btn setBackgroundImage:[UIImage imageNamed:@"taxi_green"] forState:UIControlStateNormal];
-    } else if ([self.signature_selectedEventTypeMarker isEqualToString:@"Bicycle"]) {
+    } else if (code == RPTrackOriginCodeBicycle) {
         [self.customView.event7Btn setBackgroundImage:[UIImage imageNamed:@"bicycle_green"] forState:UIControlStateNormal];
-    } else if ([self.signature_selectedEventTypeMarker isEqualToString:@"Other"]) {
+    } else if (code == RPTrackOriginCodeOther) {
         [self.customView.event8Btn setBackgroundImage:[UIImage imageNamed:@"other_green"] forState:UIControlStateNormal];
-    } else {
-        [self.customView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_green"] forState:UIControlStateNormal];
     }
+}
+
+- (void)resetButtonsColors {
+    [self.customView.event1Btn setBackgroundImage:[UIImage imageNamed:@"driver_white"] forState:UIControlStateNormal];
+    [self.customView.event2Btn setBackgroundImage:[UIImage imageNamed:@"passenger_white"] forState:UIControlStateNormal];
+    [self.customView.event3Btn setBackgroundImage:[UIImage imageNamed:@"bus_white"] forState:UIControlStateNormal];
+    [self.customView.event4Btn setBackgroundImage:[UIImage imageNamed:@"motorcycle_white"] forState:UIControlStateNormal];
+    [self.customView.event5Btn setBackgroundImage:[UIImage imageNamed:@"train_white"] forState:UIControlStateNormal];
+    [self.customView.event6Btn setBackgroundImage:[UIImage imageNamed:@"taxi_white"] forState:UIControlStateNormal];
+    [self.customView.event7Btn setBackgroundImage:[UIImage imageNamed:@"bicycle_white"] forState:UIControlStateNormal];
+    [self.customView.event8Btn setBackgroundImage:[UIImage imageNamed:@"other_white"] forState:UIControlStateNormal];
 }
 
 
 #pragma mark - Actions
 
 - (void)event1_DriverSignatureButtonAction {
-    [_delegate event1_Driver_ButtonAction:self.customView newType:@"OriginalDriver" button:self.customView.event1Btn];
+    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
+    self.selectedTrackOriginCode = @"OriginalDriver";
+    [self updateSubmitButtonState];
+    [self setupButtonsColors];
 }
 
 - (void)event2_PassengerSignatureButtonAction {
-    [_delegate event2_Passenger_ButtonAction:self.customView newType:@"Passenger" button:self.customView.event2Btn];
+    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
+    self.selectedTrackOriginCode = @"Passenger";
+    [self updateSubmitButtonState];
+    [self setupButtonsColors];
 }
 
 - (void)event3_BusSignatureButtonAction {
-    [_delegate event3_Bus_ButtonAction:self.customView newType:@"Bus" button:self.customView.event3Btn];
+    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
+    self.selectedTrackOriginCode = @"Bus";
+    [self updateSubmitButtonState];
+    [self setupButtonsColors];
 }
 
 - (void)event4_MotorcycleSignatureButtonAction {
-    [_delegate event4_Motorcycle_ButtonAction:self.customView newType:@"Motorcycle" button:self.customView.event4Btn];
+    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
+    self.selectedTrackOriginCode = @"Motorcycle";
+    [self updateSubmitButtonState];
+    [self setupButtonsColors];
 }
 
 - (void)event5_TrainSignatureButtonAction {
-    [_delegate event5_Train_ButtonAction:self.customView newType:@"Train" button:self.customView.event5Btn];
+    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
+    self.selectedTrackOriginCode = @"Train";
+    [self updateSubmitButtonState];
+    [self setupButtonsColors];
 }
 
 - (void)event6_TaxiSignatureButtonAction {
-    [_delegate event6_Taxi_ButtonAction:self.customView newType:@"Taxi" button:self.customView.event6Btn];
+    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
+    self.selectedTrackOriginCode = @"Taxi";
+    [self updateSubmitButtonState];
+    [self setupButtonsColors];
 }
 
 - (void)event7_BicycleSignatureButtonAction {
-    [_delegate event7_Bicycle_ButtonAction:self.customView newType:@"Bicycle" button:self.customView.event7Btn];
+    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
+    self.selectedTrackOriginCode = @"Bicycle";
+    [self updateSubmitButtonState];
+    [self setupButtonsColors];
 }
 
 - (void)event8_OtherSignatureButtonAction {
-    [_delegate event8_Other_ButtonAction:self.customView newType:@"Other" button:self.customView.event8Btn];
+    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
+    self.selectedTrackOriginCode = @"Other";
+    [self updateSubmitButtonState];
+    [self setupButtonsColors];
 }
 
 - (void)submitDriverSignatureButtonAction {
-    [_delegate submitSignatureButtonAction:self.customView button:self.customView.submitBtn];
+    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
+    [_delegate submitSignatureButtonAction:self.track withNewTrackOriginCode:self.selectedTrackOriginCode];
 }
 
 - (void)cancelDriverSignatureButtonAction {
-    [_delegate cancelSignatureButtonAction:self.customView button:self.customView.cancelBtn];
+    [HapticHelper generateFeedback:FeedbackTypeImpactMedium];
+    [self hideDriverSignaturePopup];
 }
 
 
 #pragma mark - Hide/Show Methods
 
-- (void)showDriverSignaturePopup:(NSString *)signatureType {
+- (void)showDriverSignaturePopup:(RPTrackProcessed *)track {
+    self.track = track;
     
-    self.signature_selectedEventTypeMarker = signatureType;
+    NSString *code = [RPTrackOriginCodeHelper originCodeStringByOriginCode:track.trackOriginCode];
+    self.selectedTrackOriginCode = code;
     
     [self setDriverSignaturePopup];
+    [self updateSubmitButtonState];
     [self animateIn];
 }
 
@@ -287,6 +329,17 @@
     [self animateOut];
 }
 
+#pragma mark - Button states
+
+- (void)updateSubmitButtonState {
+    if ([self.selectedTrackOriginCode isEqualToString:@""]) {
+        [self.customView.submitBtn setUserInteractionEnabled:NO];
+        [self.customView.submitBtn setAlpha:0.5f];
+    } else {
+        [self.customView.submitBtn setUserInteractionEnabled:YES];
+        [self.customView.submitBtn setAlpha:1.0f];
+    }
+}
 
 #pragma mark - Animations
 

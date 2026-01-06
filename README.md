@@ -12,17 +12,6 @@ Before you begin configuration and setup, **please review the official Telematic
 ➡️ [TelematicsSDK Docs & Setup Instructions](https://docs.damoov.com/docs)  
 This guide contains step-by-step instructions for integrating and configuring the SDK in your iOS project.
 
-## Setup Telematics App bundle identifier and signing
-
-To build and distribute your app, follow these steps:
-
-1. Open the project in Xcode.
-2. Go to your app target’s settings (TARGETS → [Your App] → General).
-3. Under the Identity section, replace the default Bundle Identifier (com.yourapp.bundle.id) with your own unique identifier.
-4. In the Signing & Capabilities tab, select your development team and configure the appropriate provisioning profile for code signing.
-
-Note: The bundle identifier must be unique and must match your Apple Developer account configuration.
-
 ## Setup Telematics App BaseConfigurator.plist and MainConfigurator.plist files
 
 For your convenience, we have created a standard iOS files with parameters named `BaseConfigurator.plist` and `MainConfigurator.plist`, where you can specify the basic settings for your future app.
@@ -33,7 +22,7 @@ Using this file, you can configure the basic parameters of your application by s
 Settings Key  | Value
 ------------- | -------------
 configName | Default Your app configuration name. Not need to change, you can use any of your choice. By default `TelematicsApp_MainConfiguration`
-xAPIKey | Your Damoov X-API-KEY for backend requests. X-API-KEY can be found on [DevPortal - web console](https://docs.damoov.com/docs/devportal-web-console#api-key) **Required!**
+xAPIKey | Your Damoov X-API-KEY for backend requests. **Required!**
 linkSupportEmail | Contact support email address for your app users.
 googleApiKey | Your Google Maps API key for iOS Maps integration.
 muxEnvKey | Your MUX environment key for video analytics integration (used with MUX SDK).
@@ -120,6 +109,7 @@ More info here: https://developers.google.com/maps/documentation/ios-sdk
 To fully understand how the Telematics SDK and all our services work, use our detailed docs and guides https://docs.damoov.com to make all the process as easy as possible.
 
 Happy coding!
+
 
 ## Links
 

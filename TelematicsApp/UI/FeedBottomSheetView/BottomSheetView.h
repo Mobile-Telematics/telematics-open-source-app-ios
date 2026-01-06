@@ -81,8 +81,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)sheetUpdateStartTimeLabel:(NSString*)time;
 - (void)sheetUpdateEndTimeLabel:(NSString*)time;
 
-- (void)sheetUpdateTrackOriginButton:(NSString*)origin;
-- (void)sheetUpdateTagsButton:(NSArray*)tagsArray;
+- (void)sheetUpdateTrackOriginButton:(RPTrackOriginCode)origin;
+- (void)sheetUpdateTagsButton:(NSArray<RPTag *>*)tagsArray;
 
 - (void)sheetUpdateScores:(float)acc brake:(float)brake phone:(float)phone speed:(float)speed corner:(float)corner;
 
