@@ -73,7 +73,7 @@
     self.proceedBtn.backgroundColor = [Color officialMainAppColor];
     [self.proceedBtn setTitleColor:[Color officialWhiteColor] forState:UIControlStateNormal];
     
-    if ([RPEntry instance].disableTracking) {
+    if ([[RPEntry instance] isDisableTracking]) {
         self.autoModeOnImg.hidden = YES;
         self.autoModeOffImg.hidden = NO;
 
@@ -235,15 +235,15 @@
     
     if (_modeSelect == 1) {
         defaults_set_object(@"onDemandTracking", @(NO));
-        [RPEntry instance].disableTracking = NO;
+        [[RPEntry instance] setDisableTrackingWithDisableTracking:YES];
         [[RPEntry instance] setEnableSdk:YES];
     } else if (_modeSelect == 2) {
         defaults_set_object(@"onDemandTracking", @(YES));
-        [RPEntry instance].disableTracking = YES;
+        [[RPEntry instance] setDisableTrackingWithDisableTracking:YES];
         [[RPEntry instance] setEnableSdk:NO];
     } else {
         defaults_set_object(@"onDemandTracking", @(NO));
-        [RPEntry instance].disableTracking = YES;
+        [[RPEntry instance] setDisableTrackingWithDisableTracking:YES];
         [[RPEntry instance] setEnableSdk:YES];
     }
     

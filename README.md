@@ -59,7 +59,6 @@ needUserDriveDistanceForScoringKm  | The minimum distance required to display In
 needTripsDeleting | BOOL parameter, determining if user can delete their trips
 needDistanceInMiles | BOOL parameter, determining use the default distance traveled in the entire application in km/miles
 needAmPmTime | BOOL parameter, determining use AM/PM time format in the entire application
-sdkEnableELM | BOOL parameter, that activates connection to ELM OBD Bluetooth devices in Telematics SDK. Default is `true`
 needEventsReviewButton | BOOL parameter, allowing to mark events on the map
 enableDashboardTripRecordingMode | Enable trip recording mode switch on Dashboard (BOOL)
 enableDashboardStatistics | Enable statistics section on Dashboard (BOOL)

@@ -15,6 +15,7 @@ import CoreMotion
 import CoreLocation
 import SnapKit
 import Intercom
+import UserNotifications
 
 public class StrictModeViewController: BaseViewController {
     
@@ -28,7 +29,7 @@ public class StrictModeViewController: BaseViewController {
         return control
     }()
     
-    private var permissionPopup: GeneralPermissionsPopupDelegate?
+//    private var permissionPopup: GeneralPermissionsPopupDelegate?
     private var congratulationsPopup: CongratulationsPopupDelegate?
     
     // MARK: - Outlets
@@ -64,6 +65,7 @@ public class StrictModeViewController: BaseViewController {
         super.viewDidLoad()
         
         self.appModel = TelematicsAppModel.mr_findFirst(byAttribute: "current_user", withValue: 1)
+        self.configurePermissionWizzard()
         self.configureRecordModeGestures()
         self.configureProfileGestures()
         
@@ -78,10 +80,6 @@ public class StrictModeViewController: BaseViewController {
         if PreferencesService.shared.userDoneWizard {
             self.configureTelematicsSDK()
         }
-        
-        self.permissionPopup = GeneralPermissionsPopupDelegate.init(on: self.view)
-        self.permissionPopup?.delegate = self
-        self.permissionPopup?.dismissOnBackgroundTap = false
         
         self.congratulationsPopup = CongratulationsPopupDelegate.init(on: self.view)
         self.congratulationsPopup?.delegate = self
@@ -102,6 +100,10 @@ public class StrictModeViewController: BaseViewController {
         )
         self.scrollView.refreshControl = refreshControl
         
+        if !PreferencesService.shared.userDoneWizard {
+            self.showWizzard()
+        }
+        
         self.view.backgroundColor = UIColor(resource: .primaryBaseBlue)
         
         NotificationCenter.default.addObserver(
@@ -115,54 +117,8 @@ public class StrictModeViewController: BaseViewController {
     public override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         self.updateUserTopViewUI()
-        self.permissionsContainerView.isHidden = !RPPermissionsWizard.isAllRequiredPermissionsGranted()
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(willEnterForeground),
-            name: UIApplication.willEnterForegroundNotification,
-            object: nil
-        )
-    }
-    
-    public override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        if !PreferencesService.shared.userDoneWizard {
-            self.showWizzard()
-            return
-        }
-        
-        self.showPermissionPopupIfNeeded()
-    }
-    
-    private func showPermissionPopupIfNeeded() {
-        if !RPPermissionsWizard.isAllRequiredPermissionsGranted() {
-            let gpsStatus = CLLocationManager.authorizationStatus()
-            let gpsGranted = gpsStatus == .authorizedAlways || gpsStatus == .authorizedWhenInUse
-            
-            let motionStatus = CMMotionActivityManager.authorizationStatus()
-            let motionGranted = motionStatus == .authorized
-            
-            self.permissionPopup?.disabledGPS = !gpsGranted
-            self.permissionPopup?.disabledMotion = !motionGranted
-            
-            UNUserNotificationCenter.current().getNotificationSettings { [weak self] settings in
-                DispatchService.dispatchAsyncOperation { [weak self] in
-                    self?.permissionPopup?.disabledPush = settings.authorizationStatus != .authorized
-                    self?.permissionPopup?.showPopup()
-                }
-            }
-        } else {
-            self.permissionPopup?.hidePopup()
-        }
-    }
-    
-    public override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
-        NotificationCenter.default.removeObserver(
-            self,
-            name: UIApplication.willEnterForegroundNotification,
-            object: nil
-        )
+        self.permissionsContainerView.isHidden = !RPEntry.instance.isAllRequiredPermissionsAndSensorsGranted()
+
     }
     
     deinit {
@@ -194,9 +150,9 @@ public class StrictModeViewController: BaseViewController {
             break
         case .shiftMode:
             PreferencesService.shared.telematicsShiftModeActivated = !shiftModeActivated
-            RPEntry.instance.disableTracking = !PreferencesService.shared.telematicsShiftModeActivated
+            RPEntry.instance.setDisableTracking(disableTracking: !PreferencesService.shared.telematicsShiftModeActivated)
             
-            if RPEntry.instance.isTrackingActive() {
+            if RPEntry.instance.isTracking() {
                 RPEntry.instance.stopTracking()
             }
             if PreferencesService.shared.telematicsShiftModeActivated {
@@ -209,13 +165,12 @@ public class StrictModeViewController: BaseViewController {
                 shiftModeActivated: PreferencesService.shared.telematicsShiftModeActivated
             )
         case .onDemand:
-            let isTrackingActive = RPEntry.instance.isTrackingActive()
-            if isTrackingActive {
+            if RPEntry.instance.isTracking() {
                 RPEntry.instance.stopTracking()
-                RPEntry.instance.disableTracking = true
+                RPEntry.instance.setDisableTracking(disableTracking: true)
             } else {
-                RPEntry.instance.disableTracking = false
-                RPEntry.instance.startPersistentTracking()
+                RPEntry.instance.setDisableTracking(disableTracking: false)
+                RPEntry.instance.startTrackAsPersistent()
             }
             self.configureRecordModeUI(
                 tripRecordMode: recordMode,
@@ -251,7 +206,7 @@ public class StrictModeViewController: BaseViewController {
     
     private func updateUserTopViewUI() {
         if let userFullName = self.appModel?.userFullName {
-            self.userNameLbl.text = self.appModel?.userFullName ?? ""
+            self.userNameLbl.text = userFullName
             self.emailLabel.text = self.appModel?.userEmail ?? ""
         } else {
             self.userNameLbl.text = self.appModel?.userEmail ?? ""
@@ -276,37 +231,89 @@ public class StrictModeViewController: BaseViewController {
         self.fetchStatistics()
     }
     
+    private func configurePermissionWizzard() {
+        RPPermissionsWizard.instance.setAppName("Zenroad")
+        RPPermissionsWizard.instance.setMissingPermissionsAlertEnabled(true)
+        let defaultWizardConfig = RPPermissionsWizardConfiguration.defaultConfiguration()
+        
+        let theme = RPPermissionsWizardTheme(
+            backgroundColor: UIColor(resource: .backgroundLightGray),
+            gradientStartColor: UIColor(resource: .backgroundLightGray),
+            gradientEndColor: UIColor(resource: .backgroundLightGray),
+            titleTextColor: UIColor(resource: .textBlack),
+            bodyTextColor: UIColor(resource: .textDarkGray),
+            primaryElementColor: UIColor(resource: .mainGreen),
+            secondaryElementColor: UIColor(resource: .mainWhite),
+            buttonTextColor: UIColor(resource: .mainWhite),
+            cardBackgroundColor: UIColor(resource: .mainWhite),
+            successElementColor: UIColor(resource: .mainGreen),
+            warningElementColor: UIColor(resource: .errorRed),
+            secondaryButtonTextColor: UIColor(resource: .textDarkGray),
+            secondaryButtonBackgroundColor: .clear,
+            statusIndicatorTextColor: UIColor(resource: .mainWhite),
+            modalScrimColor: UIColor(resource: .mainBlack).withAlphaComponent(0.24)
+        )
+        
+        let wizardConfig = RPPermissionsWizardConfiguration(
+            locationWhenInUse: defaultWizardConfig.locationWhenInUse,
+            locationAlways: defaultWizardConfig.locationAlways,
+            motion: defaultWizardConfig.motion,
+            status: defaultWizardConfig.status,
+            lightTheme: theme,
+            darkTheme: theme
+        )
+        
+        RPPermissionsWizard.instance.configure(wizardConfig)
+        
+        let defaultAlertConfig = RPPermissionsWizardMissingPermissionsAlertConfiguration.defaultConfiguration()
+        let alertConfig = RPPermissionsWizardMissingPermissionsAlertConfiguration(
+            title: defaultAlertConfig.title,
+            body: defaultAlertConfig.body,
+            locationTitle: defaultAlertConfig.locationTitle,
+            motionTitle: defaultAlertConfig.motionTitle,
+            locationEnabledText: defaultAlertConfig.locationEnabledText,
+            locationAlwaysRequiredText: defaultAlertConfig.locationAlwaysRequiredText,
+            locationPreciseRequiredText: defaultAlertConfig.locationPreciseRequiredText,
+            locationActionNeededText: defaultAlertConfig.locationActionNeededText,
+            motionEnabledText: defaultAlertConfig.motionEnabledText,
+            motionActionNeededText: defaultAlertConfig.motionActionNeededText,
+            fixInSettingsButtonTitle: defaultAlertConfig.fixInSettingsButtonTitle,
+            isBlocking: true,
+            skipButtonTitle: defaultAlertConfig.skipButtonTitle,
+            lightTheme: theme,
+            darkTheme: theme
+        )
+        
+        RPPermissionsWizard.instance.configureMissingPermissionsAlert(alertConfig)
+    }
+    
     private func showWizzard() {
-        RPSettings.returnInstance().wizardNextButtonBgColor = UIColor(resource: .mainGreen)
-        RPSettings.returnInstance().appName = "Zenroad"
-        
-        if BaseConfigurator.sharedInstance().sdkEnableELM {
-            RPPermissionsWizard.returnInstance().setupBluetoothEnabled()
-        }
-        
-        RPPermissionsWizard.returnInstance().launch { [weak self] result in
-            self?.configureTelematicsSDK()
-            PreferencesService.shared.userDoneWizard = true
-            
-            let isAllRequiredPermissionsGranted = RPPermissionsWizard.isAllRequiredPermissionsGranted()
-            self?.permissionsContainerView.isHidden = !isAllRequiredPermissionsGranted
-            if isAllRequiredPermissionsGranted {
-                DispatchService.dispatchAsyncOperation { [weak self] in
+        RPPermissionsWizard.instance.launch { [weak self] wizardGranted in
+            self?.requestNotificationPermission { notificationGranted in
+                self?.configureTelematicsSDK()
+                PreferencesService.shared.userDoneWizard = true
+                if RPEntry.instance.isAllRequiredPermissionsAndSensorsGranted() {
                     self?.congratulationsPopup?.showCongratulationsPopup()
                 }
             }
         }
-        
-        RPPermissionsWizard.returnInstance().setupHandlers { granted, error in
-            if granted {
-                UIApplication.shared.registerForRemoteNotifications()
+    }
+    
+    private func requestNotificationPermission(completion: @escaping (_ granted: Bool) -> Void) {
+        let center = UNUserNotificationCenter.current()
+        center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
+            if let error = error {
+                print("Permission Error: \(error.localizedDescription)")
             }
-            self.permissionPopup?.disabledPush = !granted
-        } motionManagerResponce: { granted, error in
-            self.permissionPopup?.disabledMotion = !granted
-        } locationManagerResponce: { status in
-            let granted = status == .authorizedAlways || status == .authorizedWhenInUse
-            self.permissionPopup?.disabledGPS = !granted
+            
+            DispatchQueue.main.async {
+                if granted {
+                    UIApplication.shared.registerForRemoteNotifications()
+                } else {
+                    print("User denied notifications.")
+                }
+                completion(granted)
+            }
         }
     }
     
@@ -333,11 +340,6 @@ public class StrictModeViewController: BaseViewController {
                 }
             }
         }
-    }
-    
-    @objc
-    private func willEnterForeground() {
-        self.showPermissionPopupIfNeeded()
     }
         
     private func updateDataFromCacheForDashboard() {
@@ -380,29 +382,38 @@ public class StrictModeViewController: BaseViewController {
     }
     
     private func configureTelematicsSDK() {
-        guard let virtualDeviceToken = GeneralService.shared().device_token_number else {
+        guard let deviceId = GeneralService.shared().device_token_number else {
             return
         }
-        RPEntry.instance.virtualDeviceToken = virtualDeviceToken
         
-        RPEntry.instance.enableELM(BaseConfigurator.sharedInstance().sdkEnableELM)
-        
+        do {
+            try RPEntry.instance.setDeviceID(deviceId: deviceId)
+        } catch {
+            self.presentMessageDialogWithAction(
+                title: localizeString("Oops"),
+                message: localizeString("CommonError") + ": " + error.localizedDescription,
+                image: .init(resource: .feedError),
+                actionTitle: localizeString("Cancel"),
+            )
+            return
+        }
+                
         let tripRecordMode = PreferencesService.shared.telematicsRecordMode
         let shiftModeActivated = PreferencesService.shared.telematicsShiftModeActivated
         
         switch tripRecordMode {
         case .disabled:
-            RPEntry.instance.disableTracking = true
+            RPEntry.instance.setDisableTracking(disableTracking: true)
             RPEntry.instance.setEnableSdk(false)
         case .shiftMode:
             RPEntry.instance.setEnableSdk(shiftModeActivated)
-            RPEntry.instance.disableTracking = !shiftModeActivated
+            RPEntry.instance.setDisableTracking(disableTracking: !shiftModeActivated)
         case .onDemand:
             RPEntry.instance.setEnableSdk(true)
-            RPEntry.instance.disableTracking = true
+            RPEntry.instance.setDisableTracking(disableTracking: true)
         case .alwaysOn:
             RPEntry.instance.setEnableSdk(true)
-            RPEntry.instance.disableTracking = false
+            RPEntry.instance.setDisableTracking(disableTracking: false)
         }
         
         self.configureRecordModeUI(
@@ -468,7 +479,7 @@ public class StrictModeViewController: BaseViewController {
             case .onDemand:
                 self?.recordModeSeparatorView.isHidden = false
                 self?.recordModeActionButton.isHidden = false
-                if RPEntry.instance.isTrackingActive() {
+                if RPEntry.instance.isTracking() {
                     self?.recordModeActionButton.setTitle(localizeString("Stop"), for: [])
                     self?.recordModeActionButton.setActivated()
                 } else {
@@ -481,22 +492,6 @@ public class StrictModeViewController: BaseViewController {
             }
         }
     }
-}
-
-extension StrictModeViewController: GeneralPermissionsPopupProtocol {
-    
-    public func gpsButtonAction(_ popupView: GeneralPermissionsPopup!, button: UIButton!) {
-        TelematicsAppPrivacyRequestManager.gotoApplicationSystemSettings()
-    }
-    
-    public func motionButtonAction(_ popupView: GeneralPermissionsPopup!, button: UIButton!) {
-        TelematicsAppPrivacyRequestManager.gotoApplicationSystemSettings()
-    }
-    
-    public func pushButtonAction(_ popupView: GeneralPermissionsPopup!, button: UIButton!) {
-        TelematicsAppPrivacyRequestManager.gotoApplicationSystemSettings()
-    }
-    
 }
 
 extension StrictModeViewController: CongratulationsPopupProtocol {

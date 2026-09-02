@@ -18,6 +18,7 @@ public class PreferencesService: NSObject {
         case userDoneWizard
         case isPermissionPopupShown
         case hasRunBefore
+        case hasRunBefore220
         case telematicsRecordMode
         case telematicsShiftModeActivated
         case needDistanceInMiles
@@ -28,7 +29,7 @@ public class PreferencesService: NSObject {
             switch self {
             case .dashboardStatistics:
                 return nil
-            case .userDoneWizard, .isPermissionPopupShown, .hasRunBefore, .telematicsShiftModeActivated, .needDistanceInMiles:
+            case .userDoneWizard, .isPermissionPopupShown, .hasRunBefore, .hasRunBefore220, .telematicsShiftModeActivated, .needDistanceInMiles:
                 return false
             case .telematicsRecordMode:
                 return TelematicsRecordMode.alwaysOn.rawValue
@@ -85,6 +86,16 @@ public class PreferencesService: NSObject {
         }
         set {
             set(newValue, forKey: .hasRunBefore)
+        }
+    }
+    
+    @objc
+    public var hasRunBefore220: Bool {
+        get {
+            return value(for: .hasRunBefore220, ofType: Bool.self)
+        }
+        set {
+            set(newValue, forKey: .hasRunBefore220)
         }
     }
     

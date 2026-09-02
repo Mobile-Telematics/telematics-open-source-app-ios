@@ -120,7 +120,7 @@
     BOOL loggedIn = [GeneralService sharedService].isLoggedOn;
     
     if (!loggedIn) {
-        [RPEntry instance].virtualDeviceToken = nil;
+        [[RPEntry instance] logout];
         UIViewController* rootVc = [[UIStoryboard storyboardWithName:@"AuthV2" bundle:nil] instantiateInitialViewController];
         self.window.rootViewController = rootVc;
         [self.window makeKeyAndVisible];
@@ -135,7 +135,8 @@
     __weak typeof(self) weakSelf = self;
     [[GeneralService sharedService] loadProfileFromServer:^(BOOL success, NSError *error) {
         dispatch_async(dispatch_get_main_queue(), ^{
-            [RPEntry instance].virtualDeviceToken = [GeneralService sharedService].device_token_number;
+            [[RPEntry instance] setDeviceIDWithDeviceId:[GeneralService sharedService].device_token_number
+                                                  error:nil];
             
             UIViewController* rootVC;
             if ([GeneralService sharedService].simpleMode) {

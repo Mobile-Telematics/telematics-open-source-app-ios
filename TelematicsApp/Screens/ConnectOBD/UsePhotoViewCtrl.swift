@@ -39,9 +39,9 @@ class UsePhotoViewCtrl: UIViewController {
     }
     
     @objc func confirmPhotoAction(_ sender:UIButton!) {
-        let connectStoryboard: UIStoryboard = UIStoryboard(name: "ConnectOBD", bundle: nil)
-        let connectViewController = connectStoryboard.instantiateViewController(withIdentifier: "OBDSlideBluetoothViewCtrl") as! OBDSlideBluetoothViewCtrl
-        self.navigationController?.pushViewController(connectViewController, animated: true)
+//        let connectStoryboard: UIStoryboard = UIStoryboard(name: "ConnectOBD", bundle: nil)
+//        let connectViewController = connectStoryboard.instantiateViewController(withIdentifier: "OBDSlideBluetoothViewCtrl") as! OBDSlideBluetoothViewCtrl
+//        self.navigationController?.pushViewController(connectViewController, animated: true)
     }
     
     @objc func takeAgainPhotoAction(_ sender:UIButton!) {

@@ -22,7 +22,6 @@
 @property (nonatomic) NSString *tripToken;
 @property (nonatomic) NSInteger trackTag;
 
-@property (nonatomic) NSString *trackDistanceSummary;
 @property (nonatomic) NSString *trackPointsSummary;
 @property (nonatomic) NSString *simpleStartTime;
 @property (nonatomic) NSString *simpleEndTime;

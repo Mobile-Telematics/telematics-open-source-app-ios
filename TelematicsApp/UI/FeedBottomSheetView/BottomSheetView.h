@@ -69,7 +69,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)update:(ChevronViewState)state;
 
 - (void)sheetUpdatePointsLabel:(NSString*)points;
-- (void)sheetUpdateKmLabel:(NSString*)km;
+- (void)sheetUpdateKmLabel:(double)km;
 - (void)sheetUpdateTimeLabel:(NSString*)time;
 
 - (void)sheetUpdateStartCityLabel:(NSString*)city;

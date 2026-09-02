@@ -49,8 +49,6 @@
 		<false/>
 		<key>needAmPmTime</key>
 		<false/>
-		<key>sdkEnableELM</key>
-		<false/>
 		<key>needEventsReviewButton</key>
 		<true/>
 		<key>enableDashboardTripRecordingMode</key>

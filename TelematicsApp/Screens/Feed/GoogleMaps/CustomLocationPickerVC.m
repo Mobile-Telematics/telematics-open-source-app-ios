@@ -408,10 +408,6 @@
                                                     options:0];
     
     NSString *time = [NSString stringWithFormat:@"%02ld:%02ld", (long)comps.hour, (long)comps.minute];
-    NSString *distance = [NSString stringWithFormat:@"%.0f", _trackDistanceSummary.floatValue];
-    if ([BaseConfigurator sharedInstance].needDistanceInMiles || [defaults_object(@"needDistanceInMiles") boolValue]) {
-        distance = [NSString stringWithFormat:@"%.1f", _trackDistanceSummary.floatValue];
-    }
     
     float ratingAcceleration = (float)self.track.ratingAcceleration100;
     float ratingBraking = (float)self.track.ratingBraking100;
@@ -422,7 +418,7 @@
     [self.bottomSheetPresenter updateAllScores:ratingAcceleration brake:ratingBraking phone:ratingPhoneUsage speed:ratingSpeeding corner:ratingCornering];
     
     [self.bottomSheetPresenter updatePointsLabel:_trackPointsSummary];
-    [self.bottomSheetPresenter updateKmLabel:distance];
+    [self.bottomSheetPresenter updateKmLabel:self.track.distance];
     [self.bottomSheetPresenter updateTimeLabel:time];
     
     NSString *cityStart = self.track.addressStartParts.city;
@@ -974,14 +970,8 @@
     self.trackTag = self.trackTag+1;
     
     float rating = (float)nextTrack.rating100;
-    float distance = (float)nextTrack.distance;
     
     self.trackPointsSummary = [NSString stringWithFormat:@"%.0f", rating];
-    self.trackDistanceSummary = [NSString stringWithFormat:@"%.0f", distance];
-    if ([BaseConfigurator sharedInstance].needDistanceInMiles || [defaults_object(@"needDistanceInMiles") boolValue]) {
-        float miles = convertKmToMiles(distance);
-        self.trackDistanceSummary = [NSString stringWithFormat:@"%.1f", miles];
-    }
     
     NSDate *dateStart = nextTrack.startDate;
     NSDate *dateEnd = nextTrack.endDate;
@@ -1038,14 +1028,8 @@
     self.trackTag = self.trackTag-1;
         
     float rating = (float)lastTrack.rating100;
-    float distance = (float)lastTrack.distance;
         
     self.trackPointsSummary = [NSString stringWithFormat:@"%.0f", rating];
-    self.trackDistanceSummary = [NSString stringWithFormat:@"%.0f", distance];
-    if ([BaseConfigurator sharedInstance].needDistanceInMiles || [defaults_object(@"needDistanceInMiles") boolValue]) {
-        float miles = convertKmToMiles(distance);
-        self.trackDistanceSummary = [NSString stringWithFormat:@"%.1f", miles];
-    }
         
     NSDate *dateStart = lastTrack.startDate;
     NSDate *dateEnd = lastTrack.endDate;

@@ -238,17 +238,22 @@
     self.contentView.pointsLabel.attributedText = completeText;
 }
 
-- (void)sheetUpdateKmLabel:(NSString*)km {
-    NSString *kmLbl1 = km;
-    NSString *kmLbl2 = localizeString(@"dash_km");
+- (void)sheetUpdateKmLabel:(double)km {
+    float distanceValue = (float)km;
+    NSString *distance = [NSString stringWithFormat:@"%.0f", distanceValue];
+    NSString *distanceType = localizeString(@"dash_km");
+    
     if ([BaseConfigurator sharedInstance].needDistanceInMiles || [defaults_object(@"needDistanceInMiles") boolValue]) {
-        kmLbl2 = localizeString(@"dash_miles");
+        float miles = convertKmToMiles(distanceValue);
+        distance = [NSString stringWithFormat:@"%.1f", miles];
+        distanceType = localizeString(@"dash_miles");
     }
-    NSString *totalKmLbl = [NSString stringWithFormat:@"%@ %@", kmLbl1, kmLbl2];
     
-    NSMutableAttributedString *completeTextKm = [[NSMutableAttributedString alloc] initWithString:totalKmLbl];
+    NSString *totalDistanceText = [NSString stringWithFormat:@"%@ %@", distance, distanceType];
     
-    NSRange mainRange1 = [totalKmLbl rangeOfString:kmLbl1];
+    NSMutableAttributedString *completeTextKm = [[NSMutableAttributedString alloc] initWithString:totalDistanceText];
+    
+    NSRange mainRange1 = [totalDistanceText rangeOfString:distance];
     UIFont *mainFont1 = [Font heavy26];
     if (IS_IPHONE_5 || IS_IPHONE_4)
         mainFont1 = [Font heavy24];
@@ -256,7 +261,7 @@
     [completeTextKm addAttribute:NSForegroundColorAttributeName value:[Color darkGrayColor] range:mainRange1];
     [completeTextKm addAttribute:NSFontAttributeName value:mainFont1 range:mainRange1];
     
-    NSRange mainRange2 = [totalKmLbl rangeOfString:kmLbl2];
+    NSRange mainRange2 = [totalDistanceText rangeOfString:distanceType];
     UIFont *mainFont2 = [Font semibold15];
     if (IS_IPHONE_5 || IS_IPHONE_4)
         mainFont2 = [Font semibold11];

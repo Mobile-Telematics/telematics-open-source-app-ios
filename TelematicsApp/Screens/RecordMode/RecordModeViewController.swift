@@ -123,23 +123,23 @@ class RecordModeViewController: UIViewController {
         PreferencesService.shared.telematicsRecordMode = self.selectedRecordMode
         PreferencesService.shared.telematicsShiftModeActivated = false
         
-        if RPEntry.instance.isTrackingActive() {
+        if RPEntry.instance.isTracking() {
             RPEntry.instance.stopTracking()
         }
         
         switch selectedRecordMode {
         case .disabled:
-            RPEntry.instance.disableTracking = true
+            RPEntry.instance.setDisableTracking(disableTracking: true)
             RPEntry.instance.setEnableSdk(false)
         case .shiftMode:
             RPEntry.instance.setEnableSdk(false)
-            RPEntry.instance.disableTracking = true
+            RPEntry.instance.setDisableTracking(disableTracking: true)
         case .onDemand:
             RPEntry.instance.setEnableSdk(true)
-            RPEntry.instance.disableTracking = true
+            RPEntry.instance.setDisableTracking(disableTracking: true)
         case .alwaysOn:
             RPEntry.instance.setEnableSdk(true)
-            RPEntry.instance.disableTracking = false
+            RPEntry.instance.setDisableTracking(disableTracking: false)
         }
         
         self.dismiss(animated: true) { [weak self] in

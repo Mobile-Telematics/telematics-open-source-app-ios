@@ -38,9 +38,6 @@
 @property(nonatomic, strong) NSString       *mainLogoColor;
 @property(nonatomic, strong) NSString       *mainLogoClear;
 
-//ENABLE ELM OBD BLUETTOTH DEVICES - DEFAULT NO
-@property(nonatomic, assign) BOOL           sdkEnableELM;
-
 //MAIN TAB BAR NUMBER IN APP - IT FIRST FOR APP RUNNING. CONFIG THIS IN Configuration.plist
 @property(nonatomic, strong) NSNumber       *mainTabBarNumber;
 

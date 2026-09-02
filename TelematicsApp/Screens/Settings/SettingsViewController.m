@@ -27,6 +27,8 @@
 
 @property (weak, nonatomic) IBOutlet UITableView                *tableView;
 @property (weak, nonatomic) IBOutlet UILabel                    *mainTitle;
+@property (weak, nonatomic) IBOutlet UILabel                    *appVersionLabel;
+@property (weak, nonatomic) IBOutlet UILabel                    *sdkVersionLabel;
 
 @end
 
@@ -38,6 +40,12 @@
     //INITIALIZE USER APP MODEL
     self.appModel = [TelematicsAppModel MR_findFirstByAttribute:@"current_user" withValue:@1];
     self.mainTitle.text = localizeString(@"settings_title");
+    
+    NSDictionary *infoDictionary = [[NSBundle mainBundle]infoDictionary];
+    NSString *appVersion = infoDictionary[@"CFBundleShortVersionString"];
+    NSString *telematicsSDKVersion = [[RPEntry instance] getSdkVersion];
+    self.appVersionLabel.text = [NSString stringWithFormat:localizeString(@"app_version"), appVersion];
+    self.sdkVersionLabel.text = [NSString stringWithFormat:localizeString(@"telematics_sdk_version"), telematicsSDKVersion];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(reloadSettings) name:@"reloadOnDemandSettingsPage" object:nil];
 }
@@ -60,7 +68,7 @@
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     if (section == 0) {
-        return 5;
+        return 4;
     } else if (section == 1) {
         return 2;
     } else if (section == 2) {
@@ -90,15 +98,12 @@
             cell.titleLbl.text = localizeString(@"menuitem_tsettings");
             [cell.iconImg setImage:[UIImage imageNamed:@"ic_telematics"]];
         } else if (indexPath.row == 1) {
-            cell.titleLbl.text = localizeString(@"menuitem_connectobd");
-            [cell.iconImg setImage:[UIImage imageNamed:@"ic_ridehailing"]];
-        } else if (indexPath.row == 2) {
             cell.titleLbl.text = localizeString(@"menuitem_measures");
             [cell.iconImg setImage:[UIImage imageNamed:@"ic_meas"]];
-        } else if (indexPath.row == 3) {
+        } else if (indexPath.row == 2) {
             cell.titleLbl.text = localizeString(@"menuitem_companyId");
             [cell.iconImg setImage:[UIImage imageNamed:@"ic_add_dealer"]];
-        } else if (indexPath.row == 4) {
+        } else if (indexPath.row == 3) {
             cell.titleLbl.text = localizeString(@"menuitem_logbook");
             [cell.iconImg setImage:[UIImage imageNamed:@"ic_loglook"]];
         }
@@ -151,7 +156,7 @@
             }
             cell.titleLbl.text = localizeString(@"Battery Saver");
             
-            if ([RPEntry instance].aggressiveHeartbeat) {
+            if ([[RPEntry instance] isAggressiveHeartbeats]) {
                 [cell.bleSwitch setOn:NO];
             } else {
                 [cell.bleSwitch setOn:YES];
@@ -167,7 +172,7 @@
             cell.titleLbl.text = localizeString(@"Accidents Detection");
             [cell.accidentSwitch addTarget:self action:@selector(presentAccidentAlert) forControlEvents:UIControlEventTouchUpInside];
             
-            BOOL isAccidentsEnabled = [[RPEntry instance] isEnabledAccidents];
+            BOOL isAccidentsEnabled = [[RPEntry instance] isAccidentDetectionEnabled];
             if (isAccidentsEnabled) {
                 [cell.accidentSwitch setOn:YES];
             } else {
@@ -206,12 +211,10 @@
 		if (indexPath.row == 0) {
             [self settingsTelematicsClick];
         } else if (indexPath.row == 1) {
-            [self openConnectOBDDevice];
-        } else if (indexPath.row == 2) {
             [self openMeasuresSettings];
-        } else if (indexPath.row == 3) {
+        } else if (indexPath.row == 2) {
             [self openJoinCompany];
-        } else if (indexPath.row == 4) {
+        } else if (indexPath.row == 3) {
             [self openDriverLogbook];
         }
 	} else if (indexPath.section == 1) {
@@ -246,13 +249,13 @@
     [self.navigationController pushViewController:profileVC animated:YES];
 }
 
-- (void)openConnectOBDDevice {
-    ConnectOBDViewCtrl *connectVC = [[UIStoryboard storyboardWithName:@"ConnectOBD" bundle:nil] instantiateInitialViewController];
-    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:connectVC];
-    navController.modalPresentationStyle = UIModalPresentationOverFullScreen;
-    navController.navigationBar.hidden = YES;
-    [self presentViewController:navController animated:YES completion:nil];
-}
+//- (void)openConnectOBDDevice {
+//    ConnectOBDViewCtrl *connectVC = [[UIStoryboard storyboardWithName:@"ConnectOBD" bundle:nil] instantiateInitialViewController];
+//    UINavigationController *navController = [[UINavigationController alloc] initWithRootViewController:connectVC];
+//    navController.modalPresentationStyle = UIModalPresentationOverFullScreen;
+//    navController.navigationBar.hidden = YES;
+//    [self presentViewController:navController animated:YES completion:nil];
+//}
 
 - (void)openMeasuresSettings {
     MeasuresViewCtrl *meas = [self.storyboard instantiateViewControllerWithIdentifier:@"MeasuresViewCtrl"];
@@ -467,9 +470,9 @@
 #pragma mark - Accidents On Power Alert
 
 - (void)presentAccidentAlert {
-    BOOL isAccidentsEnabled = [[RPEntry instance] isEnabledAccidents];
+    BOOL isAccidentsEnabled = [[RPEntry instance] isAccidentDetectionEnabled];
     if (isAccidentsEnabled) {
-        [[RPEntry instance] enableAccidents:NO];
+        [[RPEntry instance] setAccidentDetectionEnabled:NO];
         [self.tableView reloadData];
     } else {
         UIAlertController *alert = [UIAlertController alertControllerWithTitle:localizeString(@"Attention")
@@ -477,12 +480,12 @@
                                                                 preferredStyle:UIAlertControllerStyleAlert];
         UIAlertAction *yesAction = [UIAlertAction actionWithTitle:localizeString(@"Cancel") style:UIAlertActionStyleDefault
                                                           handler:^(UIAlertAction *action) {
-                                                            [[RPEntry instance] enableAccidents:NO];
+                                                            [[RPEntry instance] setAccidentDetectionEnabled:NO];
                                                             [self.tableView reloadData];
                                                           }];
         UIAlertAction *noAction = [UIAlertAction actionWithTitle:localizeString(@"Ok") style:UIAlertActionStyleCancel
                                                          handler:^(UIAlertAction *action) {
-                                                            [[RPEntry instance] enableAccidents:YES];
+                                                            [[RPEntry instance] setAccidentDetectionEnabled:YES];
                                                             [self.tableView reloadData];
                                                          }];
         [alert addAction:yesAction];

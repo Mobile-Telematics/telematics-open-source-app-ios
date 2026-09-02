@@ -108,7 +108,7 @@
     [self.bottomSheetView sheetUpdatePointsLabel:points];
 }
 
-- (void)updateKmLabel:(NSString*)km
+- (void)updateKmLabel:(double)km
 {
     [self.bottomSheetView sheetUpdateKmLabel:km];
 }

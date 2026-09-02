@@ -56,37 +56,42 @@ static NSString * const kRecipesStoreName = @"Model.sqlite";
     [RPEntry initializeSDK];
     [RPEntry instance].lowPowerModeDelegate = self;
     [RPEntry instance].accuracyAuthorizationDelegate = self;
-    [RPEntry instance].apiLanguage = RPApiLanguageEnglish;
+    [[RPEntry instance] setApiLanguageWithApiLanguage:RPApiLanguageEnglish];
+    
+    if (PreferencesService.shared.hasRunBefore220 == NO) {
+        [[RPEntry instance] setAccidentDetectionEnabled:YES];
+        [[RPEntry instance] setAccidentDetectionSensitivityWithSensitivity:RPAccidentDetectionSensitivityNormal];
+        PreferencesService.shared.hasRunBefore220 = YES;
+    }
     
     if ([GeneralService sharedService].device_token_number.length > 0) {
-        [RPEntry instance].virtualDeviceToken = [GeneralService sharedService].device_token_number;
-
-        [[RPEntry instance] enableELM:[BaseConfigurator sharedInstance].sdkEnableELM];
+        [[RPEntry instance] setDeviceIDWithDeviceId:[GeneralService sharedService].device_token_number
+                                              error:nil];
         
         TelematicsRecordMode trackingMode = [PreferencesService shared].telematicsRecordMode;
         BOOL shiftModeActivated = [PreferencesService shared].telematicsShiftModeActivated;
         
         switch (trackingMode) {
             case TelematicsRecordModeDisabled:
-                [RPEntry instance].disableTracking = YES;
+                [[RPEntry instance] setDisableTrackingWithDisableTracking:YES];
                 [[RPEntry instance] setEnableSdk:NO];
                 break;
             case TelematicsRecordModeShiftMode:
                 [[RPEntry instance] setEnableSdk:shiftModeActivated];
-                [RPEntry instance].disableTracking = !shiftModeActivated;
+                [[RPEntry instance] setDisableTrackingWithDisableTracking:!shiftModeActivated];
                 break;
             case TelematicsRecordModeOnDemand:
                 [[RPEntry instance] setEnableSdk:YES];
                 [[RPEntry instance] stopTracking];
-                [RPEntry instance].disableTracking = YES;
+                [[RPEntry instance] setDisableTrackingWithDisableTracking:YES];
                 break;
             case TelematicsRecordModeAlwaysOn:
                 [[RPEntry instance] setEnableSdk:YES];
-                [RPEntry instance].disableTracking = NO;
+                [[RPEntry instance] setDisableTrackingWithDisableTracking:NO];
                 break;
         }
     } else {
-        [RPEntry instance].disableTracking = YES;
+        [[RPEntry instance] setDisableTrackingWithDisableTracking:YES];
         [[RPEntry instance] logout];
     }
         

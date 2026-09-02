@@ -450,10 +450,6 @@ static NSString *rewardCellIdentifier = @"RewardCell";
 }
 
 - (void)reloadSDKTrips {
-    UITabBarController *tb = (UITabBarController *)[SceneDelegate sceneDelegate].rootViewController;
-    if (tb.selectedIndex != [[BaseConfigurator sharedInstance].feedTabBarNumber intValue])
-        return;
-    
     [self showPreloader];
     
     self.tripsData = [[NSMutableArray alloc] init];
@@ -597,7 +593,6 @@ static NSString *rewardCellIdentifier = @"RewardCell";
         float rating = (float)track.rating100;
         
         detailsVC.trackPointsSummary = [NSString stringWithFormat:@"%.0f", rating];
-        detailsVC.trackDistanceSummary = [NSString stringWithFormat:@"%.0f", track.distance];
         
         NSDate* dateStart = track.startDate;
         NSDate* dateEnd = track.endDate;

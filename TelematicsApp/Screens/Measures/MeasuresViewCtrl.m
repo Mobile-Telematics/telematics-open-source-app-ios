@@ -183,6 +183,7 @@
     [[NSNotificationCenter defaultCenter] postNotificationName:@"reloadTripPage" object:nil];
     [[NSNotificationCenter defaultCenter] postNotificationName:@"reloadOnDemandDashboardSection" object:self];
     [[NSNotificationCenter defaultCenter] postNotificationName:@"reloadCoinsDashboardSection" object:self];
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"reloadAllFeedPage" object:nil];
     
     defaults_set_object(@"needUpdateViewForFeedScreen", @(YES));
 }

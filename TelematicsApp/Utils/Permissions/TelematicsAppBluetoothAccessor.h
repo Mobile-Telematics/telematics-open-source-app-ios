@@ -6,9 +6,9 @@
 //  Copyright © 2021 DATA MOTION PTE. LTD. All rights reserved.
 //
 
-@import Foundation;
-#import "TelematicsAppPrivacyRequestManager.h"
-
-@interface TelematicsAppBluetoothAccessor : NSObject <TelematicsAppPrivacyAccessor>
-
-@end
+//@import Foundation;
+//#import "TelematicsAppPrivacyRequestManager.h"
+//
+//@interface TelematicsAppBluetoothAccessor : NSObject <TelematicsAppPrivacyAccessor>
+//
+//@end

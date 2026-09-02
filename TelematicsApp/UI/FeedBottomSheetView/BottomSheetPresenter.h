@@ -34,7 +34,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setupBottomSheetViewWith:(UIView *)contentView;
 
 - (void)updatePointsLabel:(NSString*)points;
-- (void)updateKmLabel:(NSString*)km;
+- (void)updateKmLabel:(double)km;
 - (void)updateTimeLabel:(NSString*)time;
 
 - (void)updateStartCityLabel:(NSString*)city;

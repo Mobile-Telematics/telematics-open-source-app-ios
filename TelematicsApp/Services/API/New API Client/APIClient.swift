@@ -98,8 +98,10 @@ extension Notification.Name {
                 let status = loginResponse.status,
                 let statusValue = Int(status),
                 statusValue != 400,
-                let newJWTToken = loginResponse.result.accessToken.token,
-                let newRefreshToken = loginResponse.result.refreshToken
+                let result = loginResponse.result,
+                let newJWTTokenObject = result.accessToken,
+                let newJWTToken = newJWTTokenObject.token,
+                let newRefreshToken = result.refreshToken
             else {
                 completion(nil,nil)
                 return
